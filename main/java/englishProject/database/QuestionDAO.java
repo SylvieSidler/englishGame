@@ -57,4 +57,27 @@ public class QuestionDAO {
         }
         return questions;
     }
+
+    // Méthode pour insérer une nouvelle question dans la base de données
+    public static void addQuestion(String imagePath, String answer, String explanation, String theme, String zone) {
+        String query = "INSERT INTO questions (image_path, answer, explanation, theme, zone) VALUES (?, ?, ?, ?, ?)";
+
+        try (Connection conn = DriverManager.getConnection("jdbc:sqlite:english_project.db");
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            // On remplace les points d'interrogation dans la requête par les valeurs
+            stmt.setString(1, imagePath);
+            stmt.setString(2, answer);
+            stmt.setString(3, explanation);
+            stmt.setString(4, theme);
+            stmt.setString(5, zone);
+
+            // Exécution de la requête
+            stmt.executeUpdate();
+
+            System.out.println("Question ajoutée avec succès !");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 }
