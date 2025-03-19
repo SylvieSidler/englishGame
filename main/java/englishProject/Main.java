@@ -17,12 +17,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) throws IOException {
-        URL fxmlUrl = getClass().getResource("/views/menu-view.fxml");
-        if (fxmlUrl == null) {
-            System.out.println("Le fichier FXML est introuvable !");
-        } else {
-            System.out.println("Le fichier FXML a été trouvé : " + fxmlUrl);
-        }
+
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/views/menu-view.fxml"));
         Pane root = fxmlLoader.load();
         Scene scene = new Scene(root);

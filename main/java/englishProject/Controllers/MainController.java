@@ -10,7 +10,6 @@ public class MainController {
 
     @FXML private ComboBox<String> zoneComboBox;
     @FXML private ComboBox<String> themeComboBox;
-    @FXML private Spinner<Integer> questionSpinner;
     @FXML private Button startButton;
     @FXML private Button courseButton;
 

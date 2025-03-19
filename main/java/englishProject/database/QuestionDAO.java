@@ -3,8 +3,38 @@ package englishProject.database;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import englishProject.Riddle;
 
 public class QuestionDAO {
+
+    // Méthode pour récupérer toutes les énigmes depuis la base de données
+    public static List<Riddle> getAllRiddles() {
+        List<Riddle> riddles = new ArrayList<>();
+        String query = "SELECT image_path, answer, explanation, theme, zone FROM questions";
+
+        try (Connection conn = DriverManager.getConnection("jdbc:sqlite:english_project.db");
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(query)) {
+
+            while (rs.next()) {
+                String imagePath = rs.getString("image_path");
+                String answer = rs.getString("answer");
+                String explanation = rs.getString("explanation");
+                String theme = rs.getString("theme");
+                String zone = rs.getString("zone");
+
+                Riddle riddle = new Riddle(imagePath, answer, explanation, theme, zone);
+                riddles.add(riddle);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return riddles;
+    }
+
+
     // Méthode pour récupérer les réponses à partir du thème
     public static List<String> getQuestionsByTheme(String theme) {
         List<String> questions = new ArrayList<>();
