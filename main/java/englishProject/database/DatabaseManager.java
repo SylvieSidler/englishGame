@@ -1,0 +1,39 @@
+package englishProject.database;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+public class DatabaseManager {
+    // Remplacer l'URL pour SQLite (base de données locale)
+    private static final String URL = "jdbc:sqlite:english_project.db"; // Le fichier de base de données sera créé dans le répertoire de ton projet
+
+    public void initialize() {
+        initializeDatabase();
+    }
+
+    public static void initializeDatabase() {
+        try (Connection conn = DriverManager.getConnection(URL);
+             Statement stmt = conn.createStatement()) {
+
+            // Créer la table si elle n'existe pas déjà
+            String createTableSQL = "CREATE TABLE IF NOT EXISTS questions (" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                    "image_path TEXT NOT NULL," +
+                    "answer TEXT NOT NULL," +
+                    "explanation TEXT NOT NULL," +
+                    "theme TEXT NOT NULL," +
+                    "zone TEXT NOT NULL CHECK (zone IN ('GB', 'USA', 'Australie', 'Irlande', 'Canada', 'Nouvelle-Zélande')))";
+            stmt.execute(createTableSQL);
+
+            System.out.println("Base de données initialisée avec succès.");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static String getURL( ) {
+        return URL;
+    }
+}
