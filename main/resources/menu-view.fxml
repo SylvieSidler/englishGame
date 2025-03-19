@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.text.Text?>
+
+<VBox spacing="15" alignment="CENTER" stylesheets="@styles/style.css">
+    <Text text="English Culture Quiz" styleClass="title"/>
+    <ComboBox fx:id="zoneComboBox" promptText="Choisir la zone géographique"/>
+    <ComboBox fx:id="themeComboBox" promptText="Choisir le thème"/>
+    <Spinner fx:id="questionSpinner"/>
+    <Button fx:id="startButton" text="Démarrer le quiz" onAction="#startQuiz"/>
+    <Button fx:id="courseButton" text="Accéder aux cours" onAction="#openCourse"/>
+</VBox>
