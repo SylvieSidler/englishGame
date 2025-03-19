@@ -1,0 +1,87 @@
+package englishProject.Controllers;
+
+import englishProject.Jeu;
+import englishProject.Riddle; // Suppose que tu as une classe Riddle qui représente une question
+import englishProject.Observer;
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+
+public class GameController implements Observer {
+        @FXML
+        private ImageView imageHint;
+        @FXML
+        private TextField answerField;
+        @FXML
+        private Button submit;
+        @FXML
+        private Label correctionLabel;
+        @FXML
+        private Button next;
+        @FXML
+        private Label statsLabel;
+
+        private int errors = 0;
+        private Jeu jeu; // Une référence à l'objet Jeu
+        private Riddle currentRiddle; // L'énigme/question actuelle
+
+        @FXML
+        private void submit() {
+            String answer = answerField.getText().trim();
+            String correction = currentRiddle.getAnswer(); // Correction basée sur la réponse correcte de l'énigme
+
+            if (answer.equalsIgnoreCase(correction)) { // Réponse correcte
+                correctionLabel.setText("Well done, that's correct! \n" + correction);
+                submit.setDisable(true);
+                correctionLabel.setVisible(true);
+                jeu.incrementGamesWon();
+            } else if (errors < 4) { // Permet à l'utilisateur de réessayer
+                errors++;
+                correctionLabel.setText("Not quite, try again!");
+            } else if (errors == 4) { // Après 4 essais, afficher la réponse correcte
+                submit.setDisable(true);
+                correctionLabel.setText("Well, you really should review that in the course section... Here's the answer :\n" + correction);
+                jeu.incrementGamesPlayed();
+            }
+        }
+
+        @FXML
+        private void next() {
+            errors = 0;
+            correctionLabel.setVisible(false);
+            next.setDisable(true);
+            jeu.nextRiddle(); // Avancer à l'énigme suivante
+            reagir();
+        }
+
+        private void majPhoto() {
+            // Utilisation de chemin relatif pour l'image (assurez-vous que l'image est présente dans le bon répertoire)
+            String imagePath = currentRiddle.getImagePath(); // Supposons que l'énigme ait un chemin d'image
+            imageHint.setImage(new Image(imagePath));
+        }
+
+        @Override
+        public void reagir() {
+            majPhoto();
+            updateStats();
+        }
+
+        private void updateStats() {
+            int gamesPlayed = jeu.getGamesPlayed();
+            int gamesWon = jeu.getGamesWon();
+            statsLabel.setText("Statistiques : \nParties gagnées :\t" + gamesWon + "\nParties jouées :\t" + gamesPlayed);
+        }
+
+        @Override
+        public void setJeu(Jeu jeu) {
+            this.jeu = jeu;
+            currentRiddle = jeu.getCurrentRiddle(); // Initialiser avec la première énigme
+            majPhoto(); // Mettre à jour l'image de la première énigme
+            updateStats(); // Initialiser les statistiques
+        }
+
+
+}
