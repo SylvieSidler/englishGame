@@ -5,11 +5,11 @@
 <?import javafx.scene.control.Spinner?>
 <?import javafx.scene.text.Text?>
 
-<VBox spacing="15" alignment="CENTER" stylesheets="@styles/style.css">
-    <Text text="English Culture Quiz" styleClass="title"/>
+<VBox spacing="15" alignment="CENTER" stylesheets="@../styles/style.css" fx:controller="englishProject.Controllers.MainController" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" >
+    <Text  text="English Culture Quiz" styleClass="title"/>
     <ComboBox fx:id="zoneComboBox" promptText="Choisir la zone géographique"/>
     <ComboBox fx:id="themeComboBox" promptText="Choisir le thème"/>
     <Spinner fx:id="questionSpinner"/>
-    <Button fx:id="startButton" text="Démarrer le quiz" onAction="#startQuiz"/>
-    <Button fx:id="courseButton" text="Accéder aux cours" onAction="#openCourse"/>
+    <Button text="Démarrer le quiz" onAction="#startQuiz"/>
+    <Button text="Accéder aux cours" onAction="#openCourse"/>
 </VBox>
