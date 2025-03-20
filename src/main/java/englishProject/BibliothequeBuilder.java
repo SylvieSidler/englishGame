@@ -4,7 +4,7 @@ import englishProject.database.QuestionDAO;
 
 public class BibliothequeBuilder {
 
-    public void createDatabase() {
+    public static void createDatabase() {
 
         QuestionDAO.addQuestion(
                 "/images/Big_Ben.jpg",
@@ -24,7 +24,7 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/bison.jpeg",
                 "Buffalo",
-                "Buffalos are ",
+                "Buffalos are ", // TODO
                 "animals",
                 "USA");
 
@@ -46,7 +46,7 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/Calais_stones.jpeg",
                 "Calais Stones",
-                "Cal",
+                "Cal", // TODO
                 "monuments",
                 "Scotland");
 
@@ -85,7 +85,7 @@ public class BibliothequeBuilder {
                 "places",
                 "USA");
 
-        //QuestionDAO.addQuestion(
+        //QuestionDAO.addQuestion( // FIXME ?
         //        "/images/chardon.jpeg"
         //);
 
@@ -141,7 +141,7 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/Gherkin.jpg",
                 "Gherkin",
-                "fpeqkf",
+                "fpeqkf", // TODO
                 "monuments",
                 "England");
 
@@ -176,7 +176,7 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/harvard.jpg",
                 "Harvard University",
-                "",
+                "", // TODO
                 "monuments",
                 "USA");
 
@@ -218,7 +218,7 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/loch_ness.jpg",
                 "Loch Ness",
-                "",
+                "", // TODO
                 "places",
                 "Scotland");
 
@@ -275,7 +275,7 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/monument_valley.jpg",
                 "Monument Valley",
-                "",
+                "", // TODO
                 "places",
                 "USA");
 
@@ -296,14 +296,14 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/National_Mall.jpg",
                 "National Mall",
-                "",
+                "", // TODO
                 "monuments",
                 "USA");
 
         QuestionDAO.addQuestion(
                 "/images/old_quebec.jpg",
                 "Old Quebec",
-                "",
+                "", // TODO
                 "monuments",
                 "Canada");
 
@@ -323,8 +323,8 @@ public class BibliothequeBuilder {
 
         QuestionDAO.addQuestion(
                 "/images/Pygargue_tete_blanche.jpg",
-                "",
-                "",
+                "", // FIXME
+                "", // TODO
                 "animals",
                 "USA");
 
@@ -347,7 +347,7 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/skara_brae.jpg",
                 "Skara Brae",
-                "",
+                "", // TODO
                 "places",
                 "Scotland");
 
@@ -361,7 +361,7 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/St_Patrick's_Cathedral.jpg",
                 "St Patrick's Cathedral",
-                "",
+                "", // TODO
                 "monuments",
                 "Ireland");
 
