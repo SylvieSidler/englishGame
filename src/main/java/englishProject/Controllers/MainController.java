@@ -1,10 +1,17 @@
 package englishProject.Controllers;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.ListView;
+import englishProject.Jeu;
+import javafx.stage.Stage;
+import javafx.scene.Scene;
+import javafx.scene.Parent;
+
+import java.io.IOException;
 
 public class MainController {
 
@@ -22,12 +29,48 @@ public class MainController {
 
     @FXML
     public void startQuiz() {
-        // Logique pour démarrer le quiz
+        // Vérifie que l'utilisateur a bien sélectionné une zone et un thème
+        String selectedZone = zoneComboBox.getValue();
+        String selectedTheme = themeComboBox.getValue();
+
+        if (selectedZone == null || selectedTheme == null) {
+            System.out.println("Veuillez sélectionner une zone géographique et un thème.");
+        }
+
+        // Création du jeu avec les questions filtrées
+        Jeu jeu = new Jeu();
+        // Charger l'interface du quiz
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/game.fxml"));
+            Parent root = loader.load();
+
+            // Passer l'instance du jeu au contrôleur du quiz
+            GameController gameController = loader.getController();
+            gameController.setJeu(jeu);
+
+            // Afficher la nouvelle scène
+            Stage stage = (Stage) startButton.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
     public void openCourse() {
-        // Logique pour afficher la section cours
+        // Charger la vue des cours
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/englishProject/Views/CourseView.fxml"));
+            Parent root = loader.load();
+
+            // Afficher la nouvelle scène
+            Stage stage = (Stage) courseButton.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
 }

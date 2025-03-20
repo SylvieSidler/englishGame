@@ -30,20 +30,21 @@ public class GameController implements Observer {
 
         @FXML
         private void submit() {
-            String answer = answerField.getText().trim();
-            String correction = currentRiddle.getAnswer(); // Correction basée sur la réponse correcte de l'énigme
+            String answer = answerField.getText().trim(); // réponse donnée par le joueur
+            // TODO : faire un correction dans Jeu : correct(answer) -> True, False puis False -> error++
+            String correction = currentRiddle.getAnswer(); // correction
 
             if (answer.equalsIgnoreCase(correction)) { // Réponse correcte
                 correctionLabel.setText("Well done, that's correct! \n" + correction);
                 submit.setDisable(true);
                 correctionLabel.setVisible(true);
-                jeu.incrementGamesWon();
-            } else if (errors < 4) { // Permet à l'utilisateur de réessayer
+                jeu.incrementGamesWon(); // ++ won & played
+            } else if (errors < 4) { // réessayer
                 errors++;
                 correctionLabel.setText("Not quite, try again!");
             } else if (errors == 4) { // Après 4 essais, afficher la réponse correcte
                 submit.setDisable(true);
-                correctionLabel.setText("Well, you really should review that in the course section... Here's the answer :\n" + correction);
+                correctionLabel.setText("Well, you really should review that in the course section... Here's the answer :\n" + correction + "\n" + currentRiddle.getExplanation());
                 jeu.incrementGamesPlayed();
             }
         }
@@ -79,7 +80,11 @@ public class GameController implements Observer {
         public void setJeu(Jeu jeu) {
             this.jeu = jeu;
             currentRiddle = jeu.getCurrentRiddle(); // Initialiser avec la première énigme
-            majPhoto(); // Mettre à jour l'image de la première énigme
+            if (currentRiddle == null) {
+                System.out.println("pas de current riddle, indice dans Jeu : " + jeu.getCurrentIndex());
+            } else {
+                majPhoto(); // Mettre à jour l'image de la première énigme
+            }
             updateStats(); // Initialiser les statistiques
         }
 
