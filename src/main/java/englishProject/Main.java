@@ -18,6 +18,8 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) throws IOException {
 
+        BibliothequeBuilder.createDatabase(); /// première chose à faire : init la DB
+
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/views/menu-view.fxml"));
         Pane root = fxmlLoader.load();
         Scene scene = new Scene(root);

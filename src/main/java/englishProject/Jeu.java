@@ -21,13 +21,9 @@ public class Jeu {
         currentIndex = 0;
         gamesPlayed = 0;
         gamesWon = 0;
-        initDB();
         loadRiddlesFromDatabase();  // Charger les énigmes depuis la base de données
     }
 
-    private void initDB() {
-        BibliothequeBuilder.createDatabase();
-    }
 
     // Charger les énigmes depuis la base de données
     private void loadRiddlesFromDatabase() {
