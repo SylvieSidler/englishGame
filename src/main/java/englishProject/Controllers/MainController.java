@@ -1,5 +1,6 @@
 package englishProject.Controllers;
 
+import englishProject.database.QuestionDAO;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
@@ -23,8 +24,8 @@ public class MainController {
     @FXML
     public void initialize() {
         // Initialisation des valeurs dans les ComboBox
-        zoneComboBox.getItems().addAll("GB", "USA", "Australie", "Irlande", "Canada", "Nouvelle-Zélande");
-        themeComboBox.getItems().addAll("monuments", "lieux", "événements", "animaux", "états/régions", "fleuves", "vêtements traditionnels");
+        zoneComboBox.getItems().addAll(QuestionDAO.getAllZones());
+        themeComboBox.getItems().addAll(QuestionDAO.getAllThemes());
     }
 
     @FXML

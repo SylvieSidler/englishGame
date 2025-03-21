@@ -80,4 +80,43 @@ public class QuestionDAO {
             e.printStackTrace();
         }
     }
+
+    // Méthode pour récupérer toutes les énigmes depuis la base de données
+    public static List<String> getAllThemes() {
+        List<String> themes = new ArrayList<>();
+        String query = "SELECT theme FROM questions";
+
+        try (Connection conn = DriverManager.getConnection("jdbc:sqlite:english_project.db");
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(query)) {
+
+            while (rs.next()) {
+                String theme = rs.getString("theme");
+                themes.add(theme);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return themes;
+    }
+
+    public static List<String> getAllZones() {
+        List<String> zones = new ArrayList<>();
+        String query = "SELECT zone FROM questions";
+
+        try (Connection conn = DriverManager.getConnection("jdbc:sqlite:english_project.db");
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(query)) {
+
+            while (rs.next()) {
+                String zone = rs.getString("zone");
+                zones.add(zone);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return zones;
+    }
+
+
 }
