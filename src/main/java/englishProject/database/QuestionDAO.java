@@ -75,7 +75,6 @@ public class QuestionDAO {
             // Exécution de la requête
             stmt.executeUpdate();
 
-            System.out.println("Question ajoutée avec succès !");
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -84,7 +83,7 @@ public class QuestionDAO {
     // Méthode pour récupérer toutes les énigmes depuis la base de données
     public static List<String> getAllThemes() {
         List<String> themes = new ArrayList<>();
-        String query = "SELECT theme FROM questions";
+        String query = "SELECT DISTINCT theme FROM questions";
 
         try (Connection conn = DriverManager.getConnection("jdbc:sqlite:english_project.db");
              Statement stmt = conn.createStatement();
@@ -102,7 +101,7 @@ public class QuestionDAO {
 
     public static List<String> getAllZones() {
         List<String> zones = new ArrayList<>();
-        String query = "SELECT zone FROM questions";
+        String query = "SELECT DISTINCT zone FROM questions";
 
         try (Connection conn = DriverManager.getConnection("jdbc:sqlite:english_project.db");
              Statement stmt = conn.createStatement();

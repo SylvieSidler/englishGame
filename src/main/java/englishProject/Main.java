@@ -1,5 +1,6 @@
 package englishProject;
 
+import englishProject.database.DatabaseManager;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -17,7 +18,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) throws IOException {
-
+        DatabaseManager.initializeDatabase();
         BibliothequeBuilder.createDatabase(); /// première chose à faire : init la DB
 
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/views/menu-view.fxml"));

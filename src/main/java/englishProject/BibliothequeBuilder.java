@@ -101,7 +101,16 @@ public class BibliothequeBuilder {
                 "Niagara Falls",
                 "Niagara Falls are is ne of the world’s most famous waterfalls, straddling the border between Canada and the U.S ",
                 "places",
-                "USA and Canada");
+                "USA");
+
+        // Avant : USA and Canada : passe pas en DB qui vérifie zone IN ('England', 'Scotland', 'USA', 'Australia', 'Ireland', 'Canada', 'New Zealand')
+
+        QuestionDAO.addQuestion(
+                "/images/chutes_du_niagara.jpg",
+                "Niagara Falls",
+                "Niagara Falls are is ne of the world’s most famous waterfalls, straddling the border between Canada and the U.S ",
+                "places",
+                "Canada");
 
         QuestionDAO.addQuestion(
                 "/images/cloud_gate.jpeg",

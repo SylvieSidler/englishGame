@@ -24,7 +24,7 @@ public class DatabaseManager {
                     "answer TEXT NOT NULL," +
                     "explanation TEXT NOT NULL," +
                     "theme TEXT NOT NULL," +
-                    "zone TEXT NOT NULL CHECK (zone IN ('GB', 'USA', 'Australie', 'Irlande', 'Canada', 'Nouvelle-Zélande')))";
+                    "zone TEXT NOT NULL CHECK (zone IN ('England', 'Scotland', 'USA', 'Australia', 'Ireland', 'Canada', 'New Zealand')))";
             stmt.execute(createTableSQL);
 
             System.out.println("Base de données initialisée avec succès.");
