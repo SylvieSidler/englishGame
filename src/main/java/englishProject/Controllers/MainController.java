@@ -13,6 +13,7 @@ import javafx.scene.Scene;
 import javafx.scene.Parent;
 
 import java.io.IOException;
+import java.util.List;
 
 public class MainController {
 
@@ -24,8 +25,13 @@ public class MainController {
     @FXML
     public void initialize() {
         // Initialisation des valeurs dans les ComboBox
-        zoneComboBox.getItems().addAll(QuestionDAO.getAllZones());
-        themeComboBox.getItems().addAll(QuestionDAO.getAllThemes());
+
+        List<String> zones = QuestionDAO.getAllZones();
+        zones.addFirst("All");
+        List<String> themes = QuestionDAO.getAllThemes();
+        themes.addFirst("All");
+        zoneComboBox.getItems().addAll(zones);
+        themeComboBox.getItems().addAll(themes);
     }
 
     @FXML
@@ -35,7 +41,7 @@ public class MainController {
         String selectedTheme = themeComboBox.getValue();
 
         if (selectedZone == null || selectedTheme == null) {
-            System.out.println("Veuillez sélectionner une zone géographique et un thème.");
+            System.out.println("Please select a geographical zone and a theme.");
         }
 
         // Création du jeu avec les questions filtrées
@@ -53,6 +59,7 @@ public class MainController {
             Stage stage = (Stage) startButton.getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.show();
+            stage.setFullScreen(true);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -62,13 +69,14 @@ public class MainController {
     public void openCourse() {
         // Charger la vue des cours
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/englishProject/Views/CourseView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/course-view.fxml"));
             Parent root = loader.load();
 
             // Afficher la nouvelle scène
             Stage stage = (Stage) courseButton.getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.show();
+            stage.setFullScreen(true);
         } catch (IOException e) {
             e.printStackTrace();
         }

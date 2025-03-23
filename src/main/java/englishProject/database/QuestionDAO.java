@@ -36,9 +36,9 @@ public class QuestionDAO {
 
 
     // Méthode pour récupérer les réponses à partir du thème
-    public static List<String> getQuestionsByTheme(String theme) {
-        List<String> questions = new ArrayList<>();
-        String query = "SELECT answer FROM questions WHERE theme = ?";
+    public static List<Riddle> getQuestionsByTheme(String theme) {
+        List<Riddle> questions = new ArrayList<>();
+        String query = "SELECT image_path, answer, explanation, zone FROM questions WHERE theme = ?";
 
         // Utilisation de l'URL de la base de données SQLite de DatabaseManager
         try (Connection conn = DriverManager.getConnection(DatabaseManager.getURL());
@@ -50,7 +50,41 @@ public class QuestionDAO {
 
             // Parcours des résultats et ajout des réponses dans la liste
             while (rs.next()) {
-                questions.add(rs.getString("answer"));
+                    String imagePath = rs.getString("image_path");
+                    String answer = rs.getString("answer");
+                    String explanation = rs.getString("explanation");
+                    String zone = rs.getString("zone");
+
+                    Riddle riddle = new Riddle(imagePath, answer, explanation, theme, zone);
+                    questions.add(riddle);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return questions;
+    }
+
+    public static List<Riddle> getQuestionsByZone(String zone) {
+        List<Riddle> questions = new ArrayList<>();
+        String query = "SELECT image_path, answer, explanation, theme FROM questions WHERE zone = ?";
+
+        // Utilisation de l'URL de la base de données SQLite de DatabaseManager
+        try (Connection conn = DriverManager.getConnection(DatabaseManager.getURL());
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            // Set le thème dans la requête préparée
+            stmt.setString(1, zone);
+            ResultSet rs = stmt.executeQuery();
+
+            // Parcours des résultats et ajout des réponses dans la liste
+            while (rs.next()) {
+                String imagePath = rs.getString("image_path");
+                String answer = rs.getString("answer");
+                String explanation = rs.getString("explanation");
+                String theme = rs.getString("theme");
+
+                Riddle riddle = new Riddle(imagePath, answer, explanation, theme, zone);
+                questions.add(riddle);
             }
         } catch (SQLException e) {
             e.printStackTrace();

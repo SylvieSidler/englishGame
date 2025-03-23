@@ -6,12 +6,10 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 
-import javafx.scene.layout.BorderPane;
-
 import java.io.IOException;
-import java.net.URL;
 import java.util.Objects;
 
 public class Main extends Application {
@@ -29,10 +27,13 @@ public class Main extends Application {
         scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/styles/style.css")).toExternalForm());
 
         primaryStage.setTitle("English Culture Quiz");
-        primaryStage.getIcons().add(new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/ane.png"))));
+        primaryStage.getIcons().add(new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/404.png"))));
         primaryStage.setScene(scene);
         primaryStage.show();
-
+        primaryStage.setWidth(Screen.getPrimary().getVisualBounds().getWidth());
+        primaryStage.setHeight(Screen.getPrimary().getVisualBounds().getHeight());
+        primaryStage.setMaximized(true);
+        primaryStage.setFullScreen(true);
     }
 
 

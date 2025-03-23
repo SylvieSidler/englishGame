@@ -3,11 +3,32 @@
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
 
-<VBox alignment="CENTER" spacing="15" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<VBox alignment="CENTER" spacing="15" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="englishProject.Controllers.CourseController">
+
+    <TabPane fx:id="zoneTabPane" tabClosingPolicy="UNAVAILABLE">
+        <!-- Les onglets seront ajoutés dynamiquement depuis le contrôleur -->
+    </TabPane>
+
+</VBox>
+
+
+<!-- <VBox alignment="CENTER" spacing="15" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
     <ComboBox fx:id="themeComboBox" promptText="Choisir un thème">
       <VBox.margin>
          <Insets left="20.0" right="20.0" top="20.0" />
       </VBox.margin></ComboBox>
     <ListView fx:id="courseListView" />
+   <TabPane prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE">
+       <Tab text="Untitled Tab 1">
+           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+       </Tab>
+
+       <Tab text="Untitled Tab 2">
+           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+       </Tab>
+
+   </TabPane>
 </VBox>
+-->

@@ -1,50 +1,116 @@
 package englishProject.Controllers;
 
+import englishProject.Riddle;
 import englishProject.database.QuestionDAO;
 import javafx.fxml.FXML;
-import javafx.scene.control.ListView;
-import javafx.scene.control.ComboBox;
+import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
+
 
 public class CourseController {
 
-    @FXML private ComboBox<String> themeComboBox;
-    @FXML private ListView<String> courseListView;
+    @FXML private TabPane zoneTabPane;
+    private List<String> zones;
+    private List<String> themes;
+
+    private final Map<String, ComboBox<String>> themeComboBoxes = new HashMap<>();
+    private final Map<String, ListView<VBox>> listViewMap = new HashMap<>();
 
     @FXML
     public void initialize() {
-        themeComboBox.getItems().addAll("monuments", "lieux", "événements", "animaux", "états/régions", "fleuves", "vêtements traditionnels");
-        themeComboBox.setOnAction(event -> loadCourseContent(themeComboBox.getValue()));
-    }
+        zones = QuestionDAO.getAllZones();
+        zones.add(0, "All");
+        themes = QuestionDAO.getAllThemes();
+        themes.add(0, "All");
 
-    private void loadCourseContent(String theme) {
-        courseListView.getItems().clear();
-        courseListView.getItems().addAll(QuestionDAO.getQuestionsByTheme(theme));
-    }
+        for (String zone : zones) {
+            Tab tab = new Tab(zone);
 
-    /*private void loadCourseContent(String theme) {
-        courseListView.getItems().clear();
-        switch (theme) {
-            case "monuments":
-                courseListView.getItems().addAll("Big Ben", "Statue de la Liberté", "Sydney Opera House");
-                break;
-            case "lieux":
-                courseListView.getItems().addAll("Grand Canyon", "Loch Ness", "Great Barrier Reef");
-                break;
-            case "événements": courseListView.getItems().addAll("Thanksgiving", "Anzac Day", "St. Patrick's Day");
-                break;
-            case "animaux":
-                courseListView.getItems().addAll("Kangourou", "Koala", "Diable de Tasmanie");
-                break;
-            case "états/régions":
-                courseListView.getItems().addAll("Californie", "Écosse", "Queensland");
-                break;
-            case "fleuves":
-                courseListView.getItems().addAll("Thames", "Mississippi", "Murray River");
-                break;
-            case "vêtements traditionnels":
-                    courseListView.getItems().addAll("Kilt", "Akubra Hat", "Cowboy Boots");
-                break;
+            VBox contentBox = new VBox(10);
+            contentBox.setPadding(new javafx.geometry.Insets(10));
+
+            // Theme selection ComboBox
+            ComboBox<String> themeComboBox = new ComboBox<>();
+            themeComboBox.getItems().addAll(themes);
+            themeComboBox.setValue("All");
+            themeComboBox.setOnAction(event -> loadQuestions(zone));
+
+            // ListView to display riddles
+            ListView<VBox> listView = new ListView<>();
+            listView.setStyle("-fx-padding: 5;");
+
+            contentBox.getChildren().addAll(themeComboBox, listView);
+            tab.setContent(contentBox);
+            zoneTabPane.getTabs().add(tab);
+
+            // Store references
+            themeComboBoxes.put(zone, themeComboBox);
+            listViewMap.put(zone, listView);
         }
-    }*/
 
+        // Load initial questions only for "All"
+        loadQuestions("All");
+    }
+
+    private void loadQuestions(String zone) {
+        // Fetch only relevant riddles
+        List<Riddle> riddles = "All".equals(zone) ? QuestionDAO.getAllRiddles() : QuestionDAO.getQuestionsByZone(zone);
+
+        // Get the selected theme
+        ComboBox<String> themeComboBox = themeComboBoxes.get(zone);
+        if (themeComboBox == null) return;
+        String selectedTheme = themeComboBox.getValue();
+
+        // Filter by theme
+        if (!"All".equals(selectedTheme)) {
+            riddles = riddles.stream()
+                    .filter(r -> r.getTheme().equalsIgnoreCase(selectedTheme))
+                    .collect(Collectors.toList());
+        }
+
+        // Update ListView
+        ListView<VBox> listView = listViewMap.get(zone);
+        if (listView == null) return;
+        listView.getItems().clear();
+
+        // Only load a **LIMITED** number of riddles (e.g., 50 max)
+        int maxRiddles = Math.min(50, riddles.size());
+        for (int i = 0; i < maxRiddles; i++) {
+            listView.getItems().add(createRiddleItem(riddles.get(i)));
+        }
+    }
+
+    private VBox createRiddleItem(Riddle riddle) {
+        VBox riddleBox = new VBox(10);
+        riddleBox.setStyle("-fx-padding: 10; -fx-border-color: black; -fx-border-radius: 5; -fx-background-radius: 5;");
+
+        Label answerLabel = new Label(riddle.getAnswer());
+        answerLabel.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
+
+        ImageView imageView = new ImageView();
+        imageView.setFitWidth(100);
+        imageView.setFitHeight(100);
+        imageView.setPreserveRatio(true);
+        imageView.setCache(true); // Enable caching to reduce memory usage
+
+        try {
+            imageView.setImage(new Image(Objects.requireNonNull(getClass().getResourceAsStream(riddle.getImagePath())), 100, 100, true, true));
+        } catch (Exception e) {
+            imageView.setImage(new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/404.png")), 100, 100, true, true));
+        }
+
+        Label explanationLabel = new Label(riddle.getExplanation());
+        explanationLabel.setWrapText(true);
+
+        riddleBox.getChildren().addAll(answerLabel, imageView, explanationLabel);
+        return riddleBox;
+    }
 }

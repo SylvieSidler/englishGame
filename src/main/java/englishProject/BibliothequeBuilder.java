@@ -29,7 +29,7 @@ public class BibliothequeBuilder {
                 "USA");
 
         QuestionDAO.addQuestion(
-                "/images/Brooklyn_Bridge.jpg",
+                "/images/Brooklyn_Bridge.jpg", // FIXME
                 "Brooklyn Bridge",
                 "Brooklyn Bridge is a historic suspension bridge connecting Manhattan and Brooklyn, offering stunning views",
                 "monuments",
@@ -44,7 +44,7 @@ public class BibliothequeBuilder {
 
 
         QuestionDAO.addQuestion(
-                "/images/Calais_stones.jpeg",
+                "/images/Calais_stones.jpeg", // FIXME
                 "Calais Stones",
                 "Cal", // TODO
                 "monuments",
@@ -134,7 +134,7 @@ public class BibliothequeBuilder {
                 "Ireland");
 
         QuestionDAO.addQuestion(
-                "/images/edingurgh_castle.jpg",
+                "/images/edinburgh_castle.jpg",
                 "Edinburgh Castle",
                 "Edinburgh Castle is a historic fortress on Castle Rock, overlooking the Scottish capital",
                 "monuments",
@@ -148,7 +148,7 @@ public class BibliothequeBuilder {
                 "USA");
 
         QuestionDAO.addQuestion(
-                "/images/Gherkin.jpg",
+                "/images/Gherkin.jpg", // FIXME
                 "Gherkin",
                 "fpeqkf", // TODO
                 "monuments",
