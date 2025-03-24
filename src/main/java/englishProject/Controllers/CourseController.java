@@ -27,9 +27,9 @@ public class CourseController {
     @FXML
     public void initialize() {
         zones = QuestionDAO.getAllZones();
-        zones.add(0, "All");
+        zones.addFirst("All");
         themes = QuestionDAO.getAllThemes();
-        themes.add(0, "All");
+        themes.addFirst("All");
 
         for (String zone : zones) {
             Tab tab = new Tab(zone);
@@ -45,7 +45,6 @@ public class CourseController {
 
             // ListView to display riddles
             ListView<VBox> listView = new ListView<>();
-            listView.setStyle("-fx-padding: 5;");
 
             contentBox.getChildren().addAll(themeComboBox, listView);
             tab.setContent(contentBox);
@@ -55,9 +54,6 @@ public class CourseController {
             themeComboBoxes.put(zone, themeComboBox);
             listViewMap.put(zone, listView);
         }
-
-        // Load initial questions only for "All"
-        loadQuestions("All");
     }
 
     private void loadQuestions(String zone) {
@@ -90,10 +86,11 @@ public class CourseController {
 
     private VBox createRiddleItem(Riddle riddle) {
         VBox riddleBox = new VBox(10);
-        riddleBox.setStyle("-fx-padding: 10; -fx-border-color: black; -fx-border-radius: 5; -fx-background-radius: 5;");
 
         Label answerLabel = new Label(riddle.getAnswer());
-        answerLabel.setStyle("-fx-font-weight: bold; -fx-font-size: 14px;");
+
+        riddleBox.getStyleClass().add("riddle-box");
+        answerLabel.getStyleClass().add("answer-label");
 
         ImageView imageView = new ImageView();
         imageView.setFitWidth(100);
@@ -102,7 +99,7 @@ public class CourseController {
         imageView.setCache(true); // Enable caching to reduce memory usage
 
         try {
-            imageView.setImage(new Image(Objects.requireNonNull(getClass().getResourceAsStream(riddle.getImagePath())), 100, 100, true, true));
+            imageView.setImage(new Image(Objects.requireNonNull(getClass().getResourceAsStream(riddle.getImagePath())), 200, 200, true, true));
         } catch (Exception e) {
             imageView.setImage(new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/404.png")), 100, 100, true, true));
         }
