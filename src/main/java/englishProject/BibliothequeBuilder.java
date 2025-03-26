@@ -46,7 +46,7 @@ public class BibliothequeBuilder {
 
 
         QuestionDAO.addQuestion(
-                "/images/Calanais_stones.jpeg",
+                "/images/Calais_stones.jpeg",
                 "Calanais Stones",
                 "The Calanais Stones are an arrangement of standing stones placed in a cruciform pattern with a central stone circle, located on the Isle of Lewis, Scotland. They were erected in the late Neolithic era, and were a focus for ritual activity during the Bronze Age.",
                 "monuments",
@@ -435,7 +435,7 @@ public class BibliothequeBuilder {
                 "Cliffs of Moher is towering sea cliffs offering spectacular views of the Atlantic Ocean.",
                 "places",
                 "Ireland");
-        
+
     }
 
 }
