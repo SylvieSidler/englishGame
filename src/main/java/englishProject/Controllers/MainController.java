@@ -16,6 +16,7 @@ import javafx.geometry.Pos;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Objects;
 
 public class MainController {
 
@@ -96,7 +97,9 @@ public class MainController {
             root.setTop(menu);
 
             // Afficher la nouvelle scène
-            stage.setScene(new Scene(root));
+            Scene scene = new Scene(root);
+            scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/styles/style.css")).toExternalForm());
+            stage.setScene(scene);
             stage.show();
             stage.setMaximized(true);
         } catch (IOException e) {
@@ -126,7 +129,9 @@ public class MainController {
 
 
             // Afficher la nouvelle scène
-            stage.setScene(new Scene(root));
+            Scene scene = new Scene(root);
+            scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/styles/style.css")).toExternalForm());
+            stage.setScene(scene);
             stage.setWidth(1200);
             stage.setHeight(800);
             stage.show();
@@ -163,7 +168,9 @@ public class MainController {
             Parent root = loader.load();
 
             Stage stage = Jeu.getInstance().getStage();
-            stage.setScene(new Scene(root));
+            Scene scene = new Scene(root);
+            scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/styles/style.css")).toExternalForm());
+            stage.setScene(scene);
 
             MainController controller = loader.getController();
             controller.updateEndGame();

@@ -93,7 +93,7 @@ public class GameController implements Observer {
         private void updateStats() {
             int gamesPlayed = jeu.getGamesPlayed();
             int gamesWon = jeu.getGamesWon();
-            statsLabel.setText("Statistics : \nGames won :\t" + gamesWon + "\nGames played :\t" + gamesPlayed);
+            statsLabel.setText("\tStatistics\nGames won :\t\t" + gamesWon + "\nGames played :\t" + gamesPlayed);
         }
 
         @Override

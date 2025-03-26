@@ -15,7 +15,7 @@
     </ImageView>
 
     <HBox alignment="CENTER">
-        <TextField fx:id="answerField" promptText="Type your answer here" onAction="#submit">
+        <TextField fx:id="answerField" promptText="Type your answer here" onAction="#submit" styleClass="answer-field">
             <HBox.margin>
                 <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
             </HBox.margin>
@@ -23,7 +23,7 @@
                 <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
             </padding>
         </TextField>
-        <Button fx:id="submit" onAction="#submit" text="Validate" mnemonicParsing="false">
+        <Button fx:id="submit" onAction="#submit" text="Validate" mnemonicParsing="false" styleClass="validate-button" >
             <HBox.margin>
                 <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
             </HBox.margin>
@@ -33,7 +33,7 @@
         </Button>
     </HBox>
 
-    <Label fx:id="correctionLabel" alignment="CENTER" text="Answer" visible="false">
+    <Label fx:id="correctionLabel" alignment="CENTER" text="Answer" visible="false" styleClass="correction-label" wrapText="true" >
         <VBox.margin>
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
         </VBox.margin>
@@ -42,7 +42,7 @@
         </padding>
     </Label>
 
-    <Button fx:id="nextButton" onAction="#next" text="Next"
+    <Button fx:id="nextButton" onAction="#next" text="Next" styleClass="next-button"
             alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="26.0" prefWidth="411.0" disable="true">
         <VBox.margin>
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
@@ -52,7 +52,7 @@
         </padding>
     </Button>
 
-    <Label fx:id="statsLabel" alignment="CENTER" text="Stats">
+    <Label fx:id="statsLabel" alignment="CENTER" text="Stats" styleClass="stats-label">
         <VBox.margin>
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
         </VBox.margin>

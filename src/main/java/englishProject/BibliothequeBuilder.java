@@ -11,7 +11,7 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/Big_Ben.jpg",
                 "Big Ben",
-                "Big Ben is the nickname for the Great Bell of the Great Clock of Westminster, and, by extension, for the clock tower itself, which stands at the north end of the Palace of Westminster in London, England. \nOriginally known simply as the Clock Tower, it was renamed Elizabeth Tower, in 2012, to mark the Diamond Jubilee of Elizabeth II. The clock is a striking clock, with five bells.",
+                "Big Ben is the nickname for the Great Bell of the Great Clock of Westminster, and, by extension, for the clock tower itself, which stands at the north end of the Palace of Westminster in London, England. Originally known simply as the Clock Tower, it was renamed Elizabeth Tower, in 2012, to mark the Diamond Jubilee of Elizabeth II. The clock is a striking clock, with five bells.",
                 "monuments",
                 "England");
 
@@ -26,7 +26,7 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/bison.jpeg",
                 "Bison",
-                "American bison are known for living in the Great Plains, but formerly had a much larger range, including much of the eastern United States and parts of Mexico.\nBison was a significant resource for indigenous peoples of North America for food and raw materials until near extinction in the late 19th century.",
+                "American bison are known for living in the Great Plains, but formerly had a much larger range, including much of the eastern United States and parts of Mexico.Bison was a significant resource for indigenous peoples of North America for food and raw materials until near extinction in the late 19th century.",
                 "animals",
                 "USA");
 
@@ -129,28 +129,28 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/edinburgh_castle.jpg",
                 "Edinburgh Castle",
-                "Edinburgh Castle is a historic castle in Edinburgh, Scotland. It stands on Castle Rock, which has been occupied by humans since at least the Iron Age. \nThere has been a royal castle on the rock since the reign of Malcolm III in the 11th century, and the castle continued to be a royal residence until 1633. \nFrom the 15th century, the castle's residential role declined, and by the 17th century it was principally used as a military garrison. ",
+                "Edinburgh Castle is a historic castle in Edinburgh, Scotland. It stands on Castle Rock, which has been occupied by humans since at least the Iron Age. There has been a royal castle on the rock since the reign of Malcolm III in the 11th century, and the castle continued to be a royal residence until 1633. From the 15th century, the castle's residential role declined, and by the 17th century it was principally used as a military garrison. ",
                 "monuments",
                 "Scotland");
 
         QuestionDAO.addQuestion(
                 "/images/empire_state_building.jpg",
                 "Empire State Building",
-                "The Empire State Building is an Art Deco-style supertall skyscraper in the Midtown South neighborhood of Manhattan in New York City. The building was designed by Shreve, Lamb & Harmon and built from 1930 to 1931. \nIts name is derived from \"Empire State\", the nickname of the state of New York. The building has a roof height of 1,250 feet (380 m) and stands a total of 1,454 feet (443.2 m) tall, including its antenna. ",
+                "The Empire State Building is an Art Deco-style supertall skyscraper in the Midtown South neighborhood of Manhattan in New York City. The building was designed by Shreve, Lamb & Harmon and built from 1930 to 1931. Its name is derived from \"Empire State\", the nickname of the state of New York. The building has a roof height of 1,250 feet (380 m) and stands a total of 1,454 feet (443.2 m) tall, including its antenna. ",
                 "monuments",
                 "USA");
 
         QuestionDAO.addQuestion(
                 "/images/Gherkin.jpg",
                 "Gherkin",
-                "The Gherkin, officially 30 St Mary Axe and previously known as the Swiss Re Building, is a commercial skyscraper in London's primary financial district, the City of London. \nIt was completed in December 2003 and opened in April 2004.[10] With 41 floors, it is 180 metres (591 ft) tall[3] and stands on the sites of the former Baltic Exchange and Chamber of Shipping, which were extensively damaged in 1992 in the Baltic Exchange bombing.",
+                "The Gherkin, officially 30 St Mary Axe and previously known as the Swiss Re Building, is a commercial skyscraper in London's primary financial district, the City of London. It was completed in December 2003 and opened in April 2004.[10] With 41 floors, it is 180 metres (591 ft) tall[3] and stands on the sites of the former Baltic Exchange and Chamber of Shipping, which were extensively damaged in 1992 in the Baltic Exchange bombing.",
                 "monuments",
                 "England");
 
         QuestionDAO.addQuestion(
                 "/images/golden-gate-bridge.jpg",
                 "Golden Gate Bridge",
-                "The Golden Gate Bridge is a suspension bridge spanning the Golden Gate, the one-mile-wide (1.6 km) strait connecting San Francisco Bay and the Pacific Ocean in California, United States. \nThe structure links San Francisco—the northern tip of the San Francisco Peninsula—to Marin County, carrying both U.S. Route 101 and California State Route 1 across the strait. It also carries pedestrian and bicycle traffic, and is designated as part of U.S. Bicycle Route 95. Recognized by the American Society of Civil Engineers as one of the Wonders of the Modern World,[7] the bridge is one of the most internationally recognized symbols of San Francisco and California.",
+                "The Golden Gate Bridge is a suspension bridge spanning the Golden Gate, the one-mile-wide (1.6 km) strait connecting San Francisco Bay and the Pacific Ocean in California, United States. The structure links San Francisco—the northern tip of the San Francisco Peninsula—to Marin County, carrying both U.S. Route 101 and California State Route 1 across the strait. It also carries pedestrian and bicycle traffic, and is designated as part of U.S. Bicycle Route 95. Recognized by the American Society of Civil Engineers as one of the Wonders of the Modern World,[7] the bridge is one of the most internationally recognized symbols of San Francisco and California.",
                 "monuments",
                 "USA");
 
@@ -213,7 +213,7 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/lincoln_memorial.jpg",
                 "Lincoln Memorial",
-                "The Lincoln Memorial is a U.S. national memorial honoring Abraham Lincoln, the 16th president of the United States, located on the western end of the National Mall of Washington, D.C. The memorial is built in a neoclassical style in the form of a classical temple. \nThe memorial's architect was Henry Bacon. In 1920, Daniel Chester French designed the large interior Statue of Abraham Lincoln, which was carved in marble by the Piccirilli brothers.",
+                "The Lincoln Memorial is a U.S. national memorial honoring Abraham Lincoln, the 16th president of the United States, located on the western end of the National Mall of Washington, D.C. The memorial is built in a neoclassical style in the form of a classical temple. The memorial's architect was Henry Bacon. In 1920, Daniel Chester French designed the large interior Statue of Abraham Lincoln, which was carved in marble by the Piccirilli brothers.",
                 "monuments",
                 "USA");
 

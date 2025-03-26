@@ -16,7 +16,7 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) throws IOException {
         DatabaseManager.initializeDatabase();
-        BibliothequeBuilder.createDatabase(); /// première chose à faire : init la DB
+        BibliothequeBuilder.createDatabase(); /// Première chose à faire : init la DB
 
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/views/main-view.fxml"));
         Pane root = fxmlLoader.load();

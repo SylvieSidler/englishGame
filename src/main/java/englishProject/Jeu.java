@@ -70,7 +70,7 @@ public class Jeu {
         return riddles.get(indexes.get(currentIndex));
     }
 
-    // Passer à l'énigme suivante TODO : gérer la fin de partie
+    // Passer à l'énigme suivante
     public int nextRiddle() {
         if (currentIndex < riddles.size() - 1) {
             currentIndex++;
