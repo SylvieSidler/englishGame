@@ -5,7 +5,6 @@ import java.util.Collections;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import englishProject.Controllers.MainController;
 import englishProject.database.QuestionDAO; // Accès à la base de données
 import javafx.stage.Stage;
 
@@ -52,7 +51,7 @@ public class Jeu {
         }
         Collections.shuffle(indexes);
         currentIndex = 0 ;
-        System.out.println(riddles.size());
+        System.out.println("New jeu : " + theme + " - " + zone + " - " + riddles.size());
     }
 
     public void setStage(Stage stages) {
@@ -69,10 +68,6 @@ public class Jeu {
             return null;  // Aucun jeu disponible
         }
         return riddles.get(indexes.get(currentIndex));
-    }
-
-    public int getCurrentIndex() {
-        return currentIndex;
     }
 
     // Passer à l'énigme suivante TODO : gérer la fin de partie
@@ -103,25 +98,22 @@ public class Jeu {
         return gamesWon;
     }
 
-    public ArrayList<Observer> getObservers() {
+    /*public ArrayList<Observer> getObservers() {
         return observers;
     }
     public void addObserver(Observer observer) {
         observers.add(observer);
     }
-
     public void removeObserver(Observer observer) {
         observers.remove(observer);
     }
-
     public int getNumOfCurrentRiddle() {
         return riddles.size();
-    }
+    }*/
 
     public String isCorrect(String answer) {
         Riddle currentRiddle = getCurrentRiddle();
         String correction = currentRiddle.getAnswer(); // correction
-        System.out.println("mouhahahah je suis maléfique ._.");
 
         if (answer.equalsIgnoreCase(correction)) { // Réponse correcte
             incrementGamesWon(); // ++ won & played

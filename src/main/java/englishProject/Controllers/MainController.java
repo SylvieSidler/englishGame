@@ -58,8 +58,7 @@ public class MainController {
         openQuiz(stage);
     }
 
-    @FXML
-    public void course() { // to start the course
+    @FXML public void course() { // to start the course
         setJeuStage();
         Stage stage = Jeu.getInstance().getStage();
         openCourse(stage);
@@ -71,7 +70,7 @@ public class MainController {
             selectedZone = "All";
             selectedTheme = "All";
         }
-        System.out.println("zone : " + selectedZone + ", theme : " + selectedTheme);
+        System.out.println("open quiz");
 
         Jeu.getInstance().newJeu(selectedZone, selectedTheme);
         try {
@@ -135,7 +134,22 @@ public class MainController {
 
     private void setJeuStage() {
         Jeu.getInstance().setStage((Stage) startButton.getScene().getWindow());
-        System.out.println(Jeu.getInstance().getStage());
+//        System.out.println(Jeu.getInstance().getStage());
     }
 
+    public void setTheme(String theme) {
+        this.selectedTheme = theme;
+    }
+
+    public void setZone(String zone) {
+        this.selectedZone = zone;
+    }
+
+    public String getTheme() {
+        return selectedTheme;
+    }
+
+    public String getZone() {
+        return selectedZone;
+    }
 }

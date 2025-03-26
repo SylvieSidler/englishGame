@@ -7,7 +7,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
-import java.util.ArrayList;
 import java.util.Optional;
 
 public class MenuController implements Observer {
@@ -15,16 +14,16 @@ public class MenuController implements Observer {
 
     @FXML MenuItem newG;
     @FXML MenuItem quit;
-    @FXML MenuItem choose_zone;
-    @FXML MenuItem choose_theme;
-    @FXML MenuItem choose_nb_question;
+//    @FXML MenuItem choose_zone;
+//    @FXML MenuItem choose_theme;
+//    @FXML MenuItem choose_nb_question;
     @FXML MenuItem show_course;
     @FXML MenuBar menuBar;
 
-    @FXML
+    /*@FXML
     private CheckMenuItem checkPlayersStats;
     @FXML
-    private CheckMenuItem checkShowStats;
+    private CheckMenuItem checkShowStats;*/
 
     @Override public void reagir() {}
 
@@ -46,28 +45,35 @@ public class MenuController implements Observer {
         if(result.isPresent() && result.get()==ButtonType.OK){
             Platform.exit();
         }
-        else{
-            return;
-        }
     }
 
 
-    public void newGame() { // FIXME la fonction entière est shit
+    public void newGame() {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader();
             fxmlLoader.setLocation(getClass().getResource("/views/dialog-view.fxml"));
             DialogPane dialogPane = fxmlLoader.load();
-
             DialogController controller = fxmlLoader.getController();
 
             Dialog<ButtonType> dialog = new Dialog<>();
             dialog.setDialogPane(dialogPane);
-            Optional<ButtonType> result = dialog.showAndWait();
-            if (result.isPresent() && result.get() == ButtonType.OK) {
-                String theme = controller.getResultTheme();
-                String zone = controller.getResultZone();
-                int nbQuestion = controller.getResultNbQuestion();
+            dialog.showAndWait();
+
+            if (controller.isConfirmed()) {
+                System.out.println("Quiz opened in MenuController");
+                String theme = MainController.getInstance().getTheme();
+                String zone = MainController.getInstance().getZone();
+                // int nbQuestion = controller.getResultNbQuestion();
+
+                MainController.getInstance().setZone(zone);
+                MainController.getInstance().setTheme(theme);
+                Stage stage = Jeu.getInstance().getStage();
+                MainController.getInstance().openQuiz(stage);
+                System.out.println("Quiz opened in MenuController - end");
+            } else {
+                System.out.println("User canceled");
             }
+
 
         } catch (Exception e) {
             DialogController.showAlert("Not an integer", "There was an error in the game creation, please try again");
