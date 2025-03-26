@@ -8,7 +8,7 @@
 
 <MenuBar xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
          fx:controller="englishProject.Controllers.MenuController"
-         styleClass="menu-bar">
+         styleClass="menu-bar" fx:id="menuBar">
 
     <Menu text="Menu" styleClass="menu">
         <MenuItem fx:id="newG" onAction="#newGame" text="New game" />

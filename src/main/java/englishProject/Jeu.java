@@ -63,7 +63,7 @@ public class Jeu {
         return currentIndex;
     }
 
-    // Passer à l'énigme suivante
+    // Passer à l'énigme suivante TODO : gérer la fin de partie
     public void nextRiddle() {
         if (currentIndex < riddles.size() - 1) {
             currentIndex++;
