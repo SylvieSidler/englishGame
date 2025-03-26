@@ -3,6 +3,7 @@ package englishProject.Controllers;
 import englishProject.Riddle;
 import englishProject.database.QuestionDAO;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -103,6 +104,8 @@ public class CourseController {
 
         riddleBox.getStyleClass().add("riddle-box");
         answerLabel.getStyleClass().add("answer-label");
+        answerLabel.setWrapText(true);
+        answerLabel.setAlignment(Pos.CENTER);
         labelZoneTheme.getStyleClass().add("labelZoneTheme");
 
         ImageView imageView = new ImageView();

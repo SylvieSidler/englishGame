@@ -25,8 +25,8 @@ public class BibliothequeBuilder {
 
         QuestionDAO.addQuestion(
                 "/images/bison.jpeg",
-                "Buffalo",
-                "Buffalos are ",
+                "Bison",
+                "American bison are known for living in the Great Plains, but formerly had a much larger range, including much of the eastern United States and parts of Mexico.\nBison was a significant resource for indigenous peoples of North America for food and raw materials until near extinction in the late 19th century.",
                 "animals",
                 "USA");
 
@@ -46,7 +46,7 @@ public class BibliothequeBuilder {
 
 
         QuestionDAO.addQuestion(
-                "/images/Calais_stones.jpeg",
+                "/images/Calanais_stones.jpeg",
                 "Calanais Stones",
                 "The Calanais Stones are an arrangement of standing stones placed in a cruciform pattern with a central stone circle, located on the Isle of Lewis, Scotland. They were erected in the late Neolithic era, and were a focus for ritual activity during the Bronze Age.",
                 "monuments",

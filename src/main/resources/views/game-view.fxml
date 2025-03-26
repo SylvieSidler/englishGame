@@ -7,7 +7,7 @@
 
 <VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="englishProject.Controllers.GameController" alignment="CENTER">
 
-    <ImageView fx:id="imageHint" pickOnBounds="true" preserveRatio="true" styleClass="image-view" fitHeight="800" fitWidth="800">
+    <ImageView fx:id="imageHint" pickOnBounds="true" preserveRatio="true" styleClass="image-view" fitHeight="650" fitWidth="650">
         <Image url="@../images/404.png" />
         <VBox.margin>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />

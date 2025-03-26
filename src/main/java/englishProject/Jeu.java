@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import englishProject.Controllers.MainController;
 import englishProject.database.QuestionDAO; // Accès à la base de données
 import javafx.stage.Stage;
 
@@ -70,9 +71,13 @@ public class Jeu {
     }
 
     // Passer à l'énigme suivante TODO : gérer la fin de partie
-    public void nextRiddle() {
+    public int nextRiddle() {
         if (currentIndex < riddles.size() - 1) {
             currentIndex++;
+            return 0;
+        } else {
+            System.out.println("\nFIN DE LA PARTIE\n");
+            return 1;
         }
     }
 

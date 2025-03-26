@@ -37,14 +37,14 @@ public class GameController implements Observer {
             String correction = jeu.isCorrect(answer);
 
             if (! correction.isEmpty()) { // Réponse correcte
-                correctionLabel.setText("Well done, that's correct! \nIt's : " + correction);
+                correctionLabel.setText("Well done, that's correct! \nIt's : " + correction + "\n" + currentRiddle.getExplanation());
                 correctionLabel.setVisible(true);
                 submit.setDisable(true);
                 nextButton.setDisable(false);
                 tries = 5;
             } else if (tries < 3) { // réessayer
                 tries++;
-                int remaining = 3-tries;
+                int remaining = 4-tries;
                 correctionLabel.setText("Not quite, try again! (" + remaining + " remaining tries)");
                 correctionLabel.setVisible(true);
             } else if (tries == 3) { // Après 3 essais, afficher la réponse correcte
@@ -63,7 +63,10 @@ public class GameController implements Observer {
             correctionLabel.setText("");
             nextButton.setDisable(true);
             submit.setDisable(false);
-            jeu.nextRiddle(); // Avancer à l'énigme suivante
+            if (jeu.nextRiddle() == 1) {
+                MainController.getInstance().showEndGameView();
+                return ;
+            } // Avancer à l'énigme suivante
             currentRiddle = jeu.getCurrentRiddle(); // Initialiser avec la première énigme
             reagir();
         }

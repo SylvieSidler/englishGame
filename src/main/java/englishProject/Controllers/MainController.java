@@ -8,6 +8,7 @@ import javafx.scene.control.ComboBox;
 import englishProject.Jeu;
 import javafx.scene.control.TabPane;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.scene.Parent;
@@ -25,6 +26,7 @@ public class MainController {
     @FXML private ComboBox<String> zoneComboBox;
     @FXML private ComboBox<String> themeComboBox;
     @FXML private Button startButton;
+    @FXML private Text title;
     private String selectedTheme;
     private String selectedZone;
 
@@ -37,6 +39,7 @@ public class MainController {
         themes.addFirst("All");
         zoneComboBox.getItems().addAll(zones);
         themeComboBox.getItems().addAll(themes);
+        System.out.println("Title initialized: " + (title != null));
     }
 
     public static MainController getInstance() {
@@ -153,4 +156,31 @@ public class MainController {
     public String getZone() {
         return selectedZone;
     }
+
+    public void showEndGameView() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/main-view.fxml"));
+            Parent root = loader.load();
+
+            Stage stage = Jeu.getInstance().getStage();
+            stage.setScene(new Scene(root));
+
+            MainController controller = loader.getController();
+            controller.updateEndGame();
+
+            stage.show();
+            stage.setMaximized(true);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void updateEndGame() {
+        // Mettre à jour dynamiquement le texte du score
+        int score = Jeu.getInstance().getGamesWon();
+        int total = Jeu.getInstance().getGamesPlayed();
+        title.setText("Congratulations! \nYour score is : " + score + "/" + total);
+        startButton.setText("Continue playing");
+    }
+
 }
