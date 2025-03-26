@@ -14,8 +14,9 @@
         <MenuItem fx:id="newG" onAction="#newGame" text="New game" />
         <MenuItem fx:id="quit" onAction="#quit" text="Quit" />
     </Menu>
-    <Menu text="Course" styleClass="menu-item">
-        <MenuItem fx:id="show_course" onAction="#showCourse" text="Course" />
+
+    <Menu text="Switch course/quiz" styleClass="menu-item">
+        <MenuItem fx:id="show_course" onAction="#switchVue" text="Switch course/quiz" />
     </Menu>
 
 </MenuBar>

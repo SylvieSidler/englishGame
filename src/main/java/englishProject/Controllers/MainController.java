@@ -1,7 +1,6 @@
 package englishProject.Controllers;
 
 import englishProject.database.QuestionDAO;
-import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
@@ -19,18 +18,20 @@ import java.util.List;
 
 public class MainController {
 
+    // Instance unique pour le Singleton
+    private static MainController instance;
+
+
     @FXML private ComboBox<String> zoneComboBox;
     @FXML private ComboBox<String> themeComboBox;
     @FXML private Button startButton;
     @FXML private Button courseButton;
-    private Jeu jeu;
-    // Instance unique pour le Singleton
-    private static MainController instance;
+    private String selectedTheme;
+    private String selectedZone;
+    private final Jeu jeu = new Jeu();
 
-    @FXML
+
     public void initialize() {
-        jeu = new Jeu();
-
         // Initialisation des valeurs dans les ComboBox
         List<String> zones = QuestionDAO.getAllZones();
         zones.addFirst("All");
@@ -47,20 +48,23 @@ public class MainController {
         return instance;
     }
 
-    @FXML public void start() {
+    @FXML private void start() { // to start the quiz
         Stage stage = (Stage) startButton.getScene().getWindow();
-        startQuiz(stage);
-    }
 
-    public void startQuiz(Stage stage) {
         // Vérifie que l'utilisateur a bien sélectionné une zone et un thème
-        String selectedZone = zoneComboBox.getValue();
-        String selectedTheme = themeComboBox.getValue();
+        selectedZone = zoneComboBox.getValue();
+        selectedTheme = themeComboBox.getValue();
 
         if (selectedZone == null || selectedTheme == null) {
             selectedZone = "All";
             selectedTheme = "All";
         }
+
+        openQuiz(stage);
+    }
+
+
+    public void openQuiz(Stage stage) {
 
         jeu.newJeu(selectedZone, selectedTheme);
 
@@ -78,6 +82,7 @@ public class MainController {
             Parent menu = loaderMenu.load();
             MenuController menuController = loaderMenu.getController();
             menuController.setJeu(jeu);
+            menuController.setGameOrCourse("isQuiz");
 
             root.setCenter(game);
             root.setTop(menu);
@@ -85,7 +90,7 @@ public class MainController {
             // Afficher la nouvelle scène
             stage.setScene(new Scene(root));
             stage.show();
-            stage.setFullScreen(true);
+            stage.setMaximized(true);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -109,6 +114,7 @@ public class MainController {
             Parent menu = loaderMenu.load();
             MenuController menuController = loaderMenu.getController();
             menuController.setJeu(jeu);
+            menuController.setGameOrCourse("isCourse");
 
             root.setCenter(course);
             root.setTop(menu);
@@ -122,7 +128,6 @@ public class MainController {
             stage.setWidth(1200);
             stage.setHeight(800);
             stage.show();
-            stage.setFullScreen(true);
             stage.setMaximized(true);
         } catch (IOException e) {
             e.printStackTrace();

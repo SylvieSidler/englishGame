@@ -4,30 +4,11 @@ import englishProject.*;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Group;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.BorderPane;
-import javafx.stage.FileChooser;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-import java.io.File;
-import java.io.IOException;
-import java.net.URISyntaxException;
-import java.net.URL;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Optional;
-import java.util.Random;
-import java.util.Objects;
 
 public class MenuController implements Observer {
     private Jeu jeu;
@@ -39,15 +20,22 @@ public class MenuController implements Observer {
     @FXML MenuItem choose_nb_question;
     @FXML MenuItem show_course;
     @FXML MenuBar menuBar;
-    private boolean isGame; // true -> affiche "course" ; false -> affiche "quiz"
 
     @FXML
     private CheckMenuItem checkPlayersStats;
     @FXML
     private CheckMenuItem checkShowStats;
 
-    public void setIsGame(boolean isGame) {
-        this.isGame = isGame;
+    @Override public void reagir() {}
+
+    @Override public void setJeu(Jeu jeu) { this.jeu = jeu; }
+
+    public void setGameOrCourse(String isQuiz) {
+        if (isQuiz.equalsIgnoreCase("isQuiz")) {
+            show_course.setText("Course");
+        } else if (isQuiz.equalsIgnoreCase("isCourse")) {
+            show_course.setText("Quiz");
+        }
     }
 
     public void quit(){
@@ -75,8 +63,6 @@ public class MenuController implements Observer {
 
             Dialog<ButtonType> dialog = new Dialog<>();
             dialog.setDialogPane(dialogPane);
-            dialog.setTitle("Create New Game");
-            dialog.setHeaderText("Create New Game");
             Optional<ButtonType> result = dialog.showAndWait();
             if (result.isPresent() && result.get() == ButtonType.OK) {
                 String theme = controller.getResultTheme();
@@ -91,18 +77,15 @@ public class MenuController implements Observer {
 
     }
 
-    @FXML
-    public void showCourse(){
-        Stage stage = (Stage) menuBar.getScene().getWindow();
-        MainController.getInstance().openCourse(stage);
+    @FXML public void switchVue() {
+        if (show_course.getText().equalsIgnoreCase("Course")) {
+            Stage stage = (Stage) menuBar.getScene().getWindow();
+            MainController.getInstance().openCourse(stage);
+        } else if (show_course.getText().equalsIgnoreCase("Quiz")) {
+            Stage stage = (Stage) menuBar.getScene().getWindow();
+            MainController.getInstance().openQuiz(stage);
+        }
     }
 
-    @Override
-    public void reagir() {
-    }
 
-    @Override
-    public void setJeu(Jeu jeu) {
-        this.jeu = jeu;
-    }
 }
