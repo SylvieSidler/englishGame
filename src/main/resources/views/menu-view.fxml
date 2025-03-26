@@ -11,8 +11,8 @@
          styleClass="menu-bar" fx:id="menuBar">
 
     <Menu text="Menu" styleClass="menu">
-        <MenuItem fx:id="newG" onAction="#newGame" text="New game" />
-        <MenuItem fx:id="quit" onAction="#quit" text="Quit" />
+        <MenuItem fx:id="_newG" onAction="#newGame" text="New game" />
+        <MenuItem fx:id="_quit" onAction="#quit" text="Quit" />
     </Menu>
 
     <Menu text="Switch course/quiz" styleClass="menu-item">

@@ -62,6 +62,9 @@ blanc cassé : ccc
     -fx-padding: 15px;
 }
 
+/* //////////////////////////////////////////////////////////////////////////////// */ 
+
+
 /* Style des onglets (TabPane) */
 .tab-pane, .menu-bar {
     -fx-tab-min-width: 150px;
@@ -73,21 +76,11 @@ blanc cassé : ccc
     /* -fx-pref-height: 100%; */
     -fx-pref-height: 100%;
     -fx-max-height: Infinity;
+    -fx-font-weight: bold;
 }
+
 .tab{
     -fx-background-color: #d1d1d1;
-    -fx-font-size: 18px;
-    -fx-font-weight: bold;
-    -fx-padding: 5px 10px;
-    -fx-end-margin: 5px 10px;
-}
-
-.menu {
-    -fx-font-weight: bold;
-}
-
-.menu-item {
-    -fx-background-color: white;
     -fx-font-size: 18px;
     -fx-font-weight: bold;
     -fx-padding: 5px 10px;
@@ -97,18 +90,37 @@ blanc cassé : ccc
 .tab-pane:top *.tab-header-area {
     -fx-end-margin: 5px 10px;
 }
-.tab:hover, .menu-item:hover {
+.tab:hover{
     -fx-background-color: #57b4ff;
 }
 
-.tab:pressed, .tab:selected, .menu-item:selected {
+.tab:pressed, .tab:selected {
     -fx-background-color: #0078D7;
 }
 
-.tab:pressed .tab-label, .tab:selected .tab-label, .menu-item:selected {
+.tab:pressed .tab-label, .tab:selected .tab-label {
     -fx-text-fill: white;
     -fx-font-size: 20px;
 }
+
+.menu:hover, .menu-item:hover {
+    -fx-background-color: #57b4ff;
+}
+
+.menu:selected {
+    -fx-background-color: white;
+}
+
+.menu-item, .menu-item:selected {
+    -fx-background-color: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 5px 10px;
+    -fx-end-margin: 5px 10px;
+}
+
+/* //////////////////////////////////////////////////////////////////////////////// */ 
+
 
 /* Style des listes déroulantes (ComboBox) */
 .combo-box {
@@ -181,7 +193,10 @@ blanc cassé : ccc
     -fx-background-color: #2faf26;
 }
 
+
+/* //////////////////////////////////////////////////////////////////////////////// */ 
 /* Style pour le champ de réponse */
+
 .answer-field {
     -fx-background-color: white;
     -fx-border-color: #ccc;

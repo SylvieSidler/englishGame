@@ -143,14 +143,14 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/Gherkin.jpg",
                 "Gherkin",
-                "The Gherkin, officially 30 St Mary Axe and previously known as the Swiss Re Building, is a commercial skyscraper in London's primary financial district, the City of London. It was completed in December 2003 and opened in April 2004.[10] With 41 floors, it is 180 metres (591 ft) tall[3] and stands on the sites of the former Baltic Exchange and Chamber of Shipping, which were extensively damaged in 1992 in the Baltic Exchange bombing.",
+                "The Gherkin, officially 30 St Mary Axe and previously known as the Swiss Re Building, is a commercial skyscraper in London's primary financial district, the City of London. It was completed in December 2003 and opened in April 2004. With 41 floors, it is 180 metres (591 ft) tall and stands on the sites of the former Baltic Exchange and Chamber of Shipping, which were extensively damaged in 1992 in the Baltic Exchange bombing.",
                 "monuments",
                 "England");
 
         QuestionDAO.addQuestion(
                 "/images/golden-gate-bridge.jpg",
                 "Golden Gate Bridge",
-                "The Golden Gate Bridge is a suspension bridge spanning the Golden Gate, the one-mile-wide (1.6 km) strait connecting San Francisco Bay and the Pacific Ocean in California, United States. The structure links San Francisco—the northern tip of the San Francisco Peninsula—to Marin County, carrying both U.S. Route 101 and California State Route 1 across the strait. It also carries pedestrian and bicycle traffic, and is designated as part of U.S. Bicycle Route 95. Recognized by the American Society of Civil Engineers as one of the Wonders of the Modern World,[7] the bridge is one of the most internationally recognized symbols of San Francisco and California.",
+                "The Golden Gate Bridge is a suspension bridge spanning the Golden Gate, the one-mile-wide (1.6 km) strait connecting San Francisco Bay and the Pacific Ocean in California, United States. The structure links San Francisco—the northern tip of the San Francisco Peninsula—to Marin County, carrying both U.S. Route 101 and California State Route 1 across the strait. It also carries pedestrian and bicycle traffic, and is designated as part of U.S. Bicycle Route 95. Recognized by the American Society of Civil Engineers as one of the Wonders of the Modern World, the bridge is one of the most internationally recognized symbols of San Francisco and California.",
                 "monuments",
                 "USA");
 
@@ -277,7 +277,7 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/monument_valley.jpg",
                 "Monument Valley",
-                "Monument Valley is a region of the Colorado Plateau characterized by a cluster of sandstone buttes, with the largest reaching 1,000 ft (300 m) above the valley floor.[1] The most famous butte formations are located in northeastern Arizona along the Utah–Arizona state line. The valley is considered sacred by the Navajo Nation, the Native American people within whose reservation it lies.",
+                "Monument Valley is a region of the Colorado Plateau characterized by a cluster of sandstone buttes, with the largest reaching 1,000 ft (300 m) above the valley floor. The most famous butte formations are located in northeastern Arizona along the Utah–Arizona state line. The valley is considered sacred by the Navajo Nation, the Native American people within whose reservation it lies.",
                 "places",
                 "USA");
 

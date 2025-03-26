@@ -12,8 +12,8 @@ import java.util.Optional;
 public class MenuController implements Observer {
     private Jeu jeu;
 
-    @FXML MenuItem newG;
-    @FXML MenuItem quit;
+    @FXML MenuItem _newG;
+    @FXML MenuItem _quit;
 //    @FXML MenuItem choose_zone;
 //    @FXML MenuItem choose_theme;
 //    @FXML MenuItem choose_nb_question;
