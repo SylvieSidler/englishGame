@@ -79,11 +79,8 @@ public class CourseController {
         // Clear previous riddles
         listView.getItems().clear();
 
-
-        // Only load a **LIMITED** number of riddles (e.g., 50 max)
-        int maxRiddles = Math.min(50, riddles.size());
-        for (int i = 0; i < maxRiddles; i++) {
-            listView.getItems().add(createRiddleItem(riddles.get(i)));
+        for (Riddle riddle : riddles) {
+            listView.getItems().add(createRiddleItem(riddle));
         }
 
 /*        ComboBox<String> themeComboBox = themeComboBoxes.get(zone);

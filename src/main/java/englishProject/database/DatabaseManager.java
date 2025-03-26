@@ -17,6 +17,14 @@ public class DatabaseManager {
         try (Connection conn = DriverManager.getConnection(URL);
              Statement stmt = conn.createStatement()) {
 
+            // Supprimer toutes les lignes et réinitialiser l'auto-incrémentation
+            String deleteDataSQL = "DELETE FROM questions;";
+            String resetAutoIncrementSQL = "DELETE FROM sqlite_sequence WHERE name='questions';";
+            String vacuumSQL = "VACUUM;";
+            stmt.execute(deleteDataSQL);
+            stmt.executeUpdate(resetAutoIncrementSQL);
+            stmt.execute(vacuumSQL);
+
             // Créer la table si elle n'existe pas déjà
             String createTableSQL = "CREATE TABLE IF NOT EXISTS questions (" +
                     "id INTEGER PRIMARY KEY AUTOINCREMENT," +

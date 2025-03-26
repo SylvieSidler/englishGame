@@ -51,6 +51,7 @@ blanc cassé : ccc
     -fx-padding: 5px;
     -fx-font-size: 16px;
 }
+
 .text-field:focused, .password-field:focused {
     -fx-border-color: #0078D7;
 }
