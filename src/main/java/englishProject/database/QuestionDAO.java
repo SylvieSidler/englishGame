@@ -6,13 +6,15 @@ import java.util.List;
 import englishProject.Riddle;
 
 public class QuestionDAO {
-
+    
+    private static final String DB_URL = "jdbc:sqlite:english_project.db";
+    
     // Méthode pour récupérer toutes les énigmes depuis la base de données
     public static ArrayList<Riddle> getAllRiddles() {
         ArrayList<Riddle> riddles = new ArrayList<>();
         String query = "SELECT image_path, answer, explanation, theme, zone FROM questions";
 
-        try (Connection conn = DriverManager.getConnection("jdbc:sqlite:english_project.db");
+        try (Connection conn = DriverManager.getConnection(DB_URL);
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(query)) {
 
@@ -149,6 +151,43 @@ public class QuestionDAO {
             e.printStackTrace();
         }
         return zones;
+    }
+
+    public static List<Riddle> getRiddlesByZoneAndTheme(String zone, String theme) {
+        String query = "SELECT image_path, answer, explanation, theme, zone FROM questions WHERE 1=1";
+
+        if (!"All".equals(zone)) {
+            query += " AND zone = ?";
+        }
+        if (!"All".equals(theme)) {
+            query += " AND theme = ?";
+        }
+
+        try (Connection conn = DriverManager.getConnection(DB_URL);
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            int paramIndex = 1;
+            if (!"All".equals(zone)) stmt.setString(paramIndex++, zone);
+            if (!"All".equals(theme)) stmt.setString(paramIndex, theme);
+
+            ResultSet rs = stmt.executeQuery();
+            List<Riddle> riddles = new ArrayList<>();
+
+            while (rs.next()) {
+                riddles.add(new Riddle(
+                        rs.getString("image_path"),
+                        rs.getString("answer"),
+                        rs.getString("explanation"),
+                        rs.getString("theme"),
+                        rs.getString("zone")
+                ));
+            }
+            return riddles;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
     }
 
 

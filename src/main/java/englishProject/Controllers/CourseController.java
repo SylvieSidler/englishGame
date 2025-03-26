@@ -18,17 +18,15 @@ import java.util.stream.Collectors;
 public class CourseController {
 
     @FXML private TabPane zoneTabPane;
-    private List<String> zones;
-    private List<String> themes;
 
     private final Map<String, ComboBox<String>> themeComboBoxes = new HashMap<>();
     private final Map<String, ListView<VBox>> listViewMap = new HashMap<>();
 
     @FXML
     public void initialize() {
-        zones = QuestionDAO.getAllZones();
+        List<String> zones = QuestionDAO.getAllZones();
         zones.addFirst("All");
-        themes = QuestionDAO.getAllThemes();
+        List<String> themes = QuestionDAO.getAllThemes();
         themes.addFirst("All");
 
         for (String zone : zones) {
@@ -54,34 +52,43 @@ public class CourseController {
             themeComboBoxes.put(zone, themeComboBox);
             listViewMap.put(zone, listView);
         }
+        loadQuestions("All");
     }
 
     private void loadQuestions(String zone) {
-        // Fetch only relevant riddles
-        List<Riddle> riddles = "All".equals(zone) ? QuestionDAO.getAllRiddles() : QuestionDAO.getQuestionsByZone(zone);
-
-        // Get the selected theme
+        // Get the ComboBox for the selected zone
         ComboBox<String> themeComboBox = themeComboBoxes.get(zone);
         if (themeComboBox == null) return;
         String selectedTheme = themeComboBox.getValue();
 
-        // Filter by theme
-        if (!"All".equals(selectedTheme)) {
-            riddles = riddles.stream()
-                    .filter(r -> r.getTheme().equalsIgnoreCase(selectedTheme))
-                    .collect(Collectors.toList());
-        }
+        // Fetch only relevant riddles from the database
+        List<Riddle> riddles = QuestionDAO.getRiddlesByZoneAndTheme(zone, selectedTheme);
 
-        // Update ListView
+        // Get the ListView for the selected zone
         ListView<VBox> listView = listViewMap.get(zone);
         if (listView == null) return;
+
+        // Clear previous riddles
         listView.getItems().clear();
+
 
         // Only load a **LIMITED** number of riddles (e.g., 50 max)
         int maxRiddles = Math.min(50, riddles.size());
         for (int i = 0; i < maxRiddles; i++) {
             listView.getItems().add(createRiddleItem(riddles.get(i)));
         }
+
+/*        ComboBox<String> themeComboBox = themeComboBoxes.get(zone);
+        if (themeComboBox == null) return;
+        String selectedTheme = themeComboBox.getValue();
+
+        List<Riddle> riddles = "All".equals(zone) ? QuestionDAO.getAllRiddles() : QuestionDAO.getQuestionsByZone(zone);
+
+        // Only load a **LIMITED** number of riddles (e.g., 50 max)
+        int maxRiddles = Math.min(50, riddles.size());
+        for (int i = 0; i < maxRiddles; i++) {
+            listView.getItems().add(createRiddleItem(riddles.get(i)));
+        }*/
     }
 
     private VBox createRiddleItem(Riddle riddle) {
@@ -93,8 +100,8 @@ public class CourseController {
         answerLabel.getStyleClass().add("answer-label");
 
         ImageView imageView = new ImageView();
-        imageView.setFitWidth(100);
-        imageView.setFitHeight(100);
+        imageView.setFitWidth(300);
+        imageView.setFitHeight(300);
         imageView.setPreserveRatio(true);
         imageView.setCache(true); // Enable caching to reduce memory usage
 
