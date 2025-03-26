@@ -11,7 +11,7 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/Big_Ben.jpg",
                 "Big Ben",
-                "Big Ben is the nickname for the Great Bell of the Great Clock of Westminster, and, by extension, for the clock tower itself, which stands at the north end of the Palace of Westminster in London, England. Originally known simply as the Clock Tower, it was renamed Elizabeth Tower, in 2012, to mark the Diamond Jubilee of Elizabeth II. The clock is a striking clock, with five bells.",
+                "Big Ben is the nickname for the Great Bell of the Great Clock of Westminster, and, by extension, for the clock tower itself, which stands at the north end of the Palace of Westminster in London, England. \nOriginally known simply as the Clock Tower, it was renamed Elizabeth Tower, in 2012, to mark the Diamond Jubilee of Elizabeth II. The clock is a striking clock, with five bells.",
                 "monuments",
                 "England");
 
@@ -213,7 +213,7 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/lincoln_memorial.jpg",
                 "Lincoln Memorial",
-                "The Lincoln Memorial is a U.S. national memorial honoring Abraham Lincoln, the 16th president of the United States, located on the western end of the National Mall of Washington, D.C. The memorial is built in a neoclassical style in the form of a classical temple. The memorial's architect was Henry Bacon. In 1920, Daniel Chester French designed the large interior Statue of Abraham Lincoln, which was carved in marble by the Piccirilli brothers.",
+                "The Lincoln Memorial is a U.S. national memorial honoring Abraham Lincoln, the 16th president of the United States, located on the western end of the National Mall of Washington, D.C. The memorial is built in a neoclassical style in the form of a classical temple. \nThe memorial's architect was Henry Bacon. In 1920, Daniel Chester French designed the large interior Statue of Abraham Lincoln, which was carved in marble by the Piccirilli brothers.",
                 "monuments",
                 "USA");
 

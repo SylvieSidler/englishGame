@@ -60,7 +60,6 @@ public class CourseController {
             themeComboBoxes.put(zone, themeComboBox);
             listViewMap.put(zone, listView);
         }
-        loadQuestions("All");
     }
 
     private void loadQuestions(String zone) {

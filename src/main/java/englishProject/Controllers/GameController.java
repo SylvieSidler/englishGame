@@ -24,12 +24,15 @@ public class GameController implements Observer {
         @FXML
         private Label statsLabel;
 
-        private int errors = 0;
+        private int tries = 0; // 0 à 3 : en train de trouver - 5 : trouvé
         private Jeu jeu; // Une référence à l'objet Jeu
         private Riddle currentRiddle; // L'énigme/question actuelle
 
         @FXML
         private void submit() {
+            if (tries == 5) {
+                return;
+            }
             String answer = answerField.getText().trim(); // réponse donnée par le joueur
             String correction = jeu.isCorrect(answer);
 
@@ -38,22 +41,24 @@ public class GameController implements Observer {
                 correctionLabel.setVisible(true);
                 submit.setDisable(true);
                 nextButton.setDisable(false);
-            } else if (errors < 4) { // réessayer
-                errors++;
-                int remaining = 5-errors;
-                correctionLabel.setText("Not quite, try again! (" + remaining + " remainig tries)");
+                tries = 5;
+            } else if (tries < 3) { // réessayer
+                tries++;
+                int remaining = 3-tries;
+                correctionLabel.setText("Not quite, try again! (" + remaining + " remaining tries)");
                 correctionLabel.setVisible(true);
-            } else if (errors == 4) { // Après 4 essais, afficher la réponse correcte
+            } else if (tries == 3) { // Après 3 essais, afficher la réponse correcte
                 submit.setDisable(true);
                 nextButton.setDisable(false);
                 correctionLabel.setText("Well, you really should review that in the course section... \nHere's the answer : " + currentRiddle.getAnswer() + "\n" + currentRiddle.getExplanation());
                 jeu.incrementGamesPlayed();
+                tries = 5;
             }
         }
 
         @FXML
         private void next() {
-            errors = 0;
+            tries = 0;
             correctionLabel.setVisible(false);
             correctionLabel.setText("");
             nextButton.setDisable(true);

@@ -165,6 +165,10 @@ public class QuestionDAO {
             query += " AND theme = ?";
         }
 
+        System.out.println("\nQuery: " + query);
+        System.out.println("Zone: " + zone);
+        System.out.println("Theme: " + theme);
+
         try (Connection conn = DriverManager.getConnection(DB_URL);
              PreparedStatement stmt = conn.prepareStatement(query)) {
 

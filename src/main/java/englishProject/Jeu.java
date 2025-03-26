@@ -44,14 +44,13 @@ public class Jeu {
         gamesWon = 0;
         this.riddles = QuestionDAO.getRiddlesByZoneAndTheme(zone, theme);
         int max = this.riddles.size();
-        if (indexes == null) {
-            indexes = IntStream.range(0, max) // Generates an IntStream of values from 0 to max - 1.
+        indexes = IntStream.range(0, max) // Generates an IntStream of values from 0 to max - 1.
                     .boxed() // Convert int to Integer
                     .collect(Collectors.toCollection(ArrayList::new)); // Collects the elements into an ArrayList<Integer>.
-        }
         Collections.shuffle(indexes);
         currentIndex = 0 ;
-        System.out.println("New jeu : " + theme + " - " + zone + " - " + riddles.size());
+        System.out.println("New jeu : " + theme + " - " + zone + " - " + max);
+        System.out.println("liste d'indexes : " + this.indexes);
     }
 
     public void setStage(Stage stages) {

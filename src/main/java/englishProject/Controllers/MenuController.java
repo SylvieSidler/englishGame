@@ -60,7 +60,6 @@ public class MenuController implements Observer {
             dialog.showAndWait();
 
             if (controller.isConfirmed()) {
-                System.out.println("Quiz opened in MenuController");
                 String theme = MainController.getInstance().getTheme();
                 String zone = MainController.getInstance().getZone();
                 // int nbQuestion = controller.getResultNbQuestion();
@@ -69,7 +68,6 @@ public class MenuController implements Observer {
                 MainController.getInstance().setTheme(theme);
                 Stage stage = Jeu.getInstance().getStage();
                 MainController.getInstance().openQuiz(stage);
-                System.out.println("Quiz opened in MenuController - end");
             } else {
                 System.out.println("User canceled");
             }

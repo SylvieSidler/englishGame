@@ -25,7 +25,6 @@ public class MainController {
     @FXML private ComboBox<String> zoneComboBox;
     @FXML private ComboBox<String> themeComboBox;
     @FXML private Button startButton;
-    @FXML private Button courseButton;
     private String selectedTheme;
     private String selectedZone;
 
@@ -70,9 +69,11 @@ public class MainController {
             selectedZone = "All";
             selectedTheme = "All";
         }
-        System.out.println("open quiz");
 
-        Jeu.getInstance().newJeu(selectedZone, selectedTheme);
+        /*System.out.println("Selected Zone: " + selectedZone);
+        System.out.println("Selected Theme: " + selectedTheme);*/
+        
+        Jeu.getInstance().newJeu(selectedTheme, selectedZone);
         try {
             BorderPane root = new BorderPane();
 
