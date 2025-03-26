@@ -5,9 +5,9 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="englishProject.Controllers.GameController" >
+<VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="englishProject.Controllers.GameController" alignment="CENTER">
 
-    <ImageView fx:id="imageHint" pickOnBounds="true" preserveRatio="true" styleClass="image-view">
+    <ImageView fx:id="imageHint" pickOnBounds="true" preserveRatio="true" styleClass="image-view" fitHeight="800" fitWidth="800">
         <Image url="@../images/404.png" />
         <VBox.margin>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
@@ -23,7 +23,7 @@
                 <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
             </padding>
         </TextField>
-        <Button onAction="#submit" text="Validate" mnemonicParsing="false">
+        <Button fx:id="submit" onAction="#submit" text="Validate" mnemonicParsing="false">
             <HBox.margin>
                 <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
             </HBox.margin>
@@ -33,7 +33,7 @@
         </Button>
     </HBox>
 
-    <Label fx:id="correctionLabel" alignment="CENTER" text="Answer">
+    <Label fx:id="correctionLabel" alignment="CENTER" text="Answer" visible="false">
         <VBox.margin>
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
         </VBox.margin>
@@ -42,7 +42,8 @@
         </padding>
     </Label>
 
-    <Button onAction="#next" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="26.0" prefWidth="411.0" text="Next">
+    <Button fx:id="nextButton" onAction="#next" text="Next"
+            alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="26.0" prefWidth="411.0" disable="true">
         <VBox.margin>
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
         </VBox.margin>

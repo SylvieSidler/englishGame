@@ -4,6 +4,7 @@
 .root {
     -fx-background-color: #f4f4f4;
     -fx-font-family: 'Verdana', sans-serif;
+    -fx-font-size: 16px;
 }
 
 /* Style des labels */
@@ -16,7 +17,7 @@
 .button {
     -fx-background-color: #0078D7;
     -fx-text-fill: white;
-    -fx-font-size: 14px;
+    -fx-font-size: 16px;
     -fx-padding: 10px 20px;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
@@ -38,7 +39,7 @@
     -fx-border-color: #ccc;
     -fx-border-radius: 4px;
     -fx-padding: 5px;
-    -fx-font-size: 14px;
+    -fx-font-size: 16px;
 }
 
 .text-field:focused, .password-field:focused {
@@ -53,7 +54,7 @@
 
 /* Style des titres */
 .title {
-    -fx-font-size: 24px;
+    -fx-font-size: 30px;
     -fx-font-weight: bold;
     -fx-text-fill: #0078D7;
 }
@@ -87,7 +88,7 @@
     -fx-border-color: #ccc;
     -fx-border-radius: 4px;
     -fx-padding: 5px;
-    -fx-font-size: 14px;
+    -fx-font-size: 16px;
 }
 
 .combo-box .list-cell {
@@ -124,19 +125,54 @@
 /* Style pour answerLabel (Label) */
 .answer-label {
     -fx-font-weight: bold;
-    -fx-font-size: 14px;
+    -fx-font-size: 16px;
     -fx-text-fill: #444;
 }
 
 /* Style pour les images */
 .image-view {
-    -fx-max-width: 200px;
-    -fx-max-height: 200px;
+    -fx-max-width: 300px;
+    -fx-max-height: 300px;
 }
 
 /* Style pour le MenuBar */
 .menu-bar {
     -fx-font-family: Verdana;
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 0%, #78abda 40%, #d87689 60%);
     -fx-text-fill: white;
+    -fx-background-color: #003F73;  /* Dark Blue */
+    -fx-padding: 5px;
+    -fx-border-color: #0078D7;
+    -fx-border-width: 1px;
+}
+
+/* Style for the Menu items */
+.menu {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+}
+
+/* Hover effect for Menu */
+.menu:hover {
+    -fx-background-color: #005A9E;
+}
+
+/* Styling for MenuItems */
+.menu-item {
+    -fx-background-color: white;
+    -fx-text-fill: black;
+    -fx-font-size: 13px;
+    -fx-padding: 5px 10px;
+}
+
+/* Hover effect for MenuItem */
+.menu-item:hover {
+    -fx-background-color: #005A9E;
+    -fx-text-fill: white;
+}
+
+/* Disabled MenuItem style */
+.menu-item:disabled {
+    -fx-opacity: 0.5;
+    -fx-text-fill: grey;
 }

@@ -5,9 +5,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.Spinner;
-import javafx.scene.control.ListView;
 import englishProject.Jeu;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.scene.Parent;
@@ -46,14 +45,24 @@ public class MainController {
 
         // Création du jeu avec les questions filtrées
         Jeu jeu = new Jeu();
+
         // Charger l'interface du quiz
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/game.fxml"));
-            Parent root = loader.load();
+            BorderPane root = new BorderPane();
 
+            FXMLLoader loaderGame = new FXMLLoader(getClass().getResource("/views/game-view.fxml"));
+            Parent game = loaderGame.load();
             // Passer l'instance du jeu au contrôleur du quiz
-            GameController gameController = loader.getController();
+            GameController gameController = loaderGame.getController();
             gameController.setJeu(jeu);
+
+            FXMLLoader loaderMenu = new FXMLLoader(getClass().getResource("/views/menu-view.fxml"));
+            Parent menu = loaderMenu.load();
+            MenuController menuController = loaderMenu.getController();
+            menuController.setJeu(jeu);
+
+            root.setCenter(game);
+            root.setTop(menu);
 
             // Afficher la nouvelle scène
             Stage stage = (Stage) startButton.getScene().getWindow();

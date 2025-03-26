@@ -8,12 +8,15 @@
 
 <MenuBar xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
          fx:controller="englishProject.Controllers.MenuController"
-         prefHeight="400.0" prefWidth="600.0">
-<Menu text="Menu">
-    <MenuItem fx:id="newG" onAction="#newGame" text="New game" />
-    <MenuItem fx:id="quit" onAction="#quit" text="Quit" />
-</Menu>
-<Menu text="Course">
-    <MenuItem fx:id="show_course" onAction="#showCourse" text="Course" />
-</Menu>
+         prefHeight="75.0" prefWidth="600.0"
+         styleClass="menu-bar">
+
+    <Menu text="Menu" styleClass="menu">
+        <MenuItem fx:id="newG" onAction="#newGame" text="New game" />
+        <MenuItem fx:id="quit" onAction="#quit" text="Quit" />
+    </Menu>
+    <Menu text="Course" styleClass="menu-item">
+        <MenuItem fx:id="show_course" onAction="#showCourse" text="Course" />
+    </Menu>
+
 </MenuBar>

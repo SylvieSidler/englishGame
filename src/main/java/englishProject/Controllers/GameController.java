@@ -20,7 +20,7 @@ public class GameController implements Observer {
         @FXML
         private Label correctionLabel;
         @FXML
-        private Button next;
+        private Button nextButton;
         @FXML
         private Label statsLabel;
 
@@ -32,19 +32,21 @@ public class GameController implements Observer {
         private void submit() {
             String answer = answerField.getText().trim(); // réponse donnée par le joueur
             // TODO : faire un correction dans Jeu : correct(answer) -> True, False puis False -> error++
-            String correction = currentRiddle.getAnswer(); // correction
+            String correction = jeu.isCorrect(answer);
 
-            if (answer.equalsIgnoreCase(correction)) { // Réponse correcte
-                correctionLabel.setText("Well done, that's correct! \n" + correction);
-                submit.setDisable(true);
+            if (! correction.isEmpty()) { // Réponse correcte
+                correctionLabel.setText("Well done, that's correct! \nIt's : " + correction);
                 correctionLabel.setVisible(true);
-                jeu.incrementGamesWon(); // ++ won & played
+                submit.setDisable(true);
+                nextButton.setDisable(false);
             } else if (errors < 4) { // réessayer
                 errors++;
-                correctionLabel.setText("Not quite, try again!");
+                int remaining = 5-errors;
+                correctionLabel.setText("Not quite, try again! (" + remaining + " remainig tries)");
+                correctionLabel.setVisible(true);
             } else if (errors == 4) { // Après 4 essais, afficher la réponse correcte
                 submit.setDisable(true);
-                correctionLabel.setText("Well, you really should review that in the course section... Here's the answer :\n" + correction + "\n" + currentRiddle.getExplanation());
+                correctionLabel.setText("Well, you really should review that in the course section... \nHere's the answer : " + currentRiddle.getAnswer() + "\n" + currentRiddle.getExplanation());
                 jeu.incrementGamesPlayed();
             }
         }
@@ -53,14 +55,17 @@ public class GameController implements Observer {
         private void next() {
             errors = 0;
             correctionLabel.setVisible(false);
-            next.setDisable(true);
+            nextButton.setDisable(true);
+            submit.setDisable(false);
             jeu.nextRiddle(); // Avancer à l'énigme suivante
+            currentRiddle = jeu.getCurrentRiddle(); // Initialiser avec la première énigme
+            System.out.println(currentRiddle.getAnswer());
             reagir();
         }
 
         private void majPhoto() {
             // Utilisation de chemin relatif pour l'image (assurez-vous que l'image est présente dans le bon répertoire)
-            String imagePath = currentRiddle.getImagePath(); // Supposons que l'énigme ait un chemin d'image
+            String imagePath = currentRiddle.getImagePath();
             imageHint.setImage(new Image(imagePath));
         }
 

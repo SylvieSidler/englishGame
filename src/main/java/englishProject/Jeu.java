@@ -1,27 +1,45 @@
 package englishProject;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
 import englishProject.database.QuestionDAO; // Accès à la base de données
-import englishProject.BibliothequeBuilder;
 
 
 public class Jeu {
 
-    private List<Riddle> riddles;  // Liste des énigmes
+    private final ArrayList<Riddle> riddles;  // Liste ordonnée des énigmes
     private int currentIndex;      // Index de l'énigme actuelle
+    private ArrayList<Integer> indexes; // liste des indexes random
     private int gamesPlayed;       // Nombre de parties jouées
     private int gamesWon;          // Nombre de parties gagnées
+    private final ArrayList<Observer> observers;
 
 
     // Constructeur
     public Jeu() {
         riddles = new ArrayList<>();
-        currentIndex = 0;
+        this.observers = new ArrayList<>();
+        loadRiddlesFromDatabase();  // Charger dans this.riddles les énigmes depuis la DB
+        newJeu();
+    }
+
+    public void newJeu() {
         gamesPlayed = 0;
         gamesWon = 0;
-        loadRiddlesFromDatabase();  // Charger les énigmes depuis la base de données
+        int max = this.riddles.size();
+        if (indexes == null) {
+            indexes = IntStream.range(0, max) // Generates an IntStream of values from 0 to max - 1.
+                    .boxed() // Convert int to Integer
+                    .collect(Collectors.toCollection(ArrayList::new)); // Collects the elements into an ArrayList<Integer>.
+        }
+        Collections.shuffle(indexes);
+        currentIndex = 0 ;
+        System.out.println(indexes);
     }
 
 
@@ -36,7 +54,7 @@ public class Jeu {
         if (riddles.isEmpty()) {
             return null;  // Aucun jeu disponible
         }
-        return riddles.get(currentIndex);
+        return riddles.get(indexes.get(currentIndex));
     }
 
     public int getCurrentIndex() {
@@ -45,16 +63,8 @@ public class Jeu {
 
     // Passer à l'énigme suivante
     public void nextRiddle() {
-        // TODO : enlever la riddle de la liste quand on l'a fait -> ne pas pouvoir la refaire dans la meme partie
-        if (!riddles.isEmpty()) {
-            Random rand = new Random();
-            int newIndex;
-
-            do { // S'assurer que la nouvelle énigme est différente de l'actuelle
-                newIndex = rand.nextInt(riddles.size()); // Sélection d'un index aléatoire
-            } while (newIndex == currentIndex && riddles.size() > 1);
-
-            currentIndex = newIndex;
+        if (currentIndex < riddles.size() - 1) {
+            currentIndex++;
         }
     }
 
@@ -79,5 +89,31 @@ public class Jeu {
         return gamesWon;
     }
 
+    public ArrayList<Observer> getObservers() {
+        return observers;
+    }
+    public void addObserver(Observer observer) {
+        observers.add(observer);
+    }
+
+    public void removeObserver(Observer observer) {
+        observers.remove(observer);
+    }
+
+    public int getNumOfCurrentRiddle() {
+        return riddles.size();
+    }
+
+    public String isCorrect(String answer) {
+        Riddle currentRiddle = getCurrentRiddle();
+        String correction = currentRiddle.getAnswer(); // correction
+
+        if (answer.equalsIgnoreCase(correction)) { // Réponse correcte
+            incrementGamesWon(); // ++ won & played
+            return currentRiddle.getAnswer();
+        } else {
+            return "";
+        }
+    }
 
 }

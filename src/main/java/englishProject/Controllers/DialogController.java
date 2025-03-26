@@ -1,0 +1,84 @@
+/*
+package englishProject.Controllers;
+
+import englishProject.database.QuestionDAO;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+
+import java.awt.*;
+import java.util.ArrayList;
+
+public class DialogController {
+
+    @FXML
+    Label themeLabel;
+    @FXML
+    ChoiceBox<String> theme;
+    @FXML
+    Label zoneLabel;
+    @FXML
+    ChoiceBox<String> zoneBox;
+    @FXML
+    Label nbQuestionsLabel;
+    @FXML
+    ChoiceBox<Integer> nbQuestion;
+
+    public void initialize(){
+        themeLabel.setText("Theme");
+        ArrayList<String> themes = QuestionDAO.getAllThemes();
+        for (String them : themes){
+            theme.getItems().add(them);
+        }
+        zoneLabel.setText("Zone");
+        ArrayList<String> zones = QuestionDAO.getAllZones();
+        for (String zone : zones){
+            zoneBox.getItems().add(zone);
+        }
+        zoneLabel.setText("Number of questions");
+        int nb = bib.getNbQuestions();
+        for (int i=1; i<=nb; i++){
+            nbQuestion.getItems().add(i);
+        }
+    }
+
+
+    public String getResultTheme(){
+        String res = theme.getValue();
+        if (res.isEmpty()){
+            showAlert("Choice Box left empty", "A choice from the Choice Box should be selected");
+        }
+        return res;
+    }
+
+    public String getResultZone(){
+        String res = zoneBox.getValue();
+        if (res.isEmpty()){
+            showAlert("Choice Box left empty", "A choice from the Choice Box should be selected");
+        }
+        return res;
+    }
+
+    public int getResultNbQuestion(){
+        int res = nbQuestion.getValue();
+        if (res == 0){
+            showAlert("Choice Box left empty", "A choice from the Choice Box should be selected");
+        }
+        return res;
+    }
+
+
+
+        public static void showAlert(String title, String message){
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle(title);
+            alert.setHeaderText(null);
+            alert.setContentText(message);
+            alert.showAndWait();
+        }
+
+    }
+
+}
+*/

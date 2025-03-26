@@ -8,8 +8,8 @@ import englishProject.Riddle;
 public class QuestionDAO {
 
     // Méthode pour récupérer toutes les énigmes depuis la base de données
-    public static List<Riddle> getAllRiddles() {
-        List<Riddle> riddles = new ArrayList<>();
+    public static ArrayList<Riddle> getAllRiddles() {
+        ArrayList<Riddle> riddles = new ArrayList<>();
         String query = "SELECT image_path, answer, explanation, theme, zone FROM questions";
 
         try (Connection conn = DriverManager.getConnection("jdbc:sqlite:english_project.db");
@@ -36,8 +36,8 @@ public class QuestionDAO {
 
 
     // Méthode pour récupérer les réponses à partir du thème
-    public static List<Riddle> getQuestionsByTheme(String theme) {
-        List<Riddle> questions = new ArrayList<>();
+    public static ArrayList<Riddle> getQuestionsByTheme(String theme) {
+        ArrayList<Riddle> questions = new ArrayList<>();
         String query = "SELECT image_path, answer, explanation, zone FROM questions WHERE theme = ?";
 
         // Utilisation de l'URL de la base de données SQLite de DatabaseManager
@@ -64,8 +64,8 @@ public class QuestionDAO {
         return questions;
     }
 
-    public static List<Riddle> getQuestionsByZone(String zone) {
-        List<Riddle> questions = new ArrayList<>();
+    public static ArrayList<Riddle> getQuestionsByZone(String zone) {
+        ArrayList<Riddle> questions = new ArrayList<>();
         String query = "SELECT image_path, answer, explanation, theme FROM questions WHERE zone = ?";
 
         // Utilisation de l'URL de la base de données SQLite de DatabaseManager
@@ -115,8 +115,8 @@ public class QuestionDAO {
     }
 
     // Méthode pour récupérer toutes les énigmes depuis la base de données
-    public static List<String> getAllThemes() {
-        List<String> themes = new ArrayList<>();
+    public static ArrayList<String> getAllThemes() {
+        ArrayList<String> themes = new ArrayList<>();
         String query = "SELECT DISTINCT theme FROM questions";
 
         try (Connection conn = DriverManager.getConnection("jdbc:sqlite:english_project.db");
@@ -133,8 +133,8 @@ public class QuestionDAO {
         return themes;
     }
 
-    public static List<String> getAllZones() {
-        List<String> zones = new ArrayList<>();
+    public static ArrayList<String> getAllZones() {
+        ArrayList<String> zones = new ArrayList<>();
         String query = "SELECT DISTINCT zone FROM questions";
 
         try (Connection conn = DriverManager.getConnection("jdbc:sqlite:english_project.db");
