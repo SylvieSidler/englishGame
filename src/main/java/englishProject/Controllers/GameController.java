@@ -31,7 +31,6 @@ public class GameController implements Observer {
         @FXML
         private void submit() {
             String answer = answerField.getText().trim(); // réponse donnée par le joueur
-            // TODO : faire un correction dans Jeu : correct(answer) -> True, False puis False -> error++
             String correction = jeu.isCorrect(answer);
 
             if (! correction.isEmpty()) { // Réponse correcte
@@ -86,7 +85,7 @@ public class GameController implements Observer {
         private void updateStats() {
             int gamesPlayed = jeu.getGamesPlayed();
             int gamesWon = jeu.getGamesWon();
-            statsLabel.setText("Statistiques : \nParties gagnées :\t" + gamesWon + "\nParties jouées :\t" + gamesPlayed);
+            statsLabel.setText("Statistics : \nGames won :\t" + gamesWon + "\nGames played :\t" + gamesPlayed);
         }
 
         @Override

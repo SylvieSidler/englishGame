@@ -24,6 +24,8 @@ public class MainController {
     @FXML private Button startButton;
     @FXML private Button courseButton;
     private Jeu jeu;
+    // Instance unique pour le Singleton
+    private static MainController instance;
 
     @FXML
     public void initialize() {
@@ -36,6 +38,13 @@ public class MainController {
         themes.addFirst("All");
         zoneComboBox.getItems().addAll(zones);
         themeComboBox.getItems().addAll(themes);
+    }
+
+    public static MainController getInstance() {
+        if (instance == null) {
+            instance = new MainController();
+        }
+        return instance;
     }
 
     @FXML
@@ -79,11 +88,14 @@ public class MainController {
     }
 
     @FXML
-    public void openCourse() {
+    public void course() {
+        Stage stage = (Stage) courseButton.getScene().getWindow();
+        openCourse(stage);
+    }
+
+    public void openCourse(Stage stage) {
         // Charger la vue des cours
         try {
-            Stage stage = (Stage) courseButton.getScene().getWindow();
-
             BorderPane root = new BorderPane();
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/course-view.fxml"));
@@ -107,6 +119,7 @@ public class MainController {
             stage.setHeight(800);
             stage.show();
             stage.setFullScreen(true);
+            stage.setMaximized(true);
         } catch (IOException e) {
             e.printStackTrace();
         }

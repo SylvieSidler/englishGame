@@ -32,18 +32,13 @@ import java.util.Objects;
 public class MenuController implements Observer {
     private Jeu jeu;
 
-    @FXML
-    MenuItem newG;
-    @FXML
-    MenuItem quit;
-    @FXML
-    MenuItem choose_zone;
-    @FXML
-    MenuItem choose_theme;
-    @FXML
-    MenuItem choose_nb_question;
-    @FXML
-    MenuItem show_course;
+    @FXML MenuItem newG;
+    @FXML MenuItem quit;
+    @FXML MenuItem choose_zone;
+    @FXML MenuItem choose_theme;
+    @FXML MenuItem choose_nb_question;
+    @FXML MenuItem show_course;
+    @FXML MenuBar menuBar;
 
     @FXML
     private CheckMenuItem checkPlayersStats;
@@ -101,8 +96,10 @@ public class MenuController implements Observer {
 
     }
 
+    @FXML
     public void showCourse(){
-
+        Stage stage = (Stage) menuBar.getScene().getWindow();
+        MainController.getInstance().openCourse(stage);
     }
 
     @Override
