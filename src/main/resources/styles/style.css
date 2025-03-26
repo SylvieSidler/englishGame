@@ -204,3 +204,11 @@ blanc cassé : ccc
     -fx-opacity: 0.5;
     -fx-text-fill: grey;
 }
+
+.cancel:hover {
+    -fx-background-color: #af2626;
+}
+
+.confirm:hover {
+    -fx-background-color: #2faf26;
+}

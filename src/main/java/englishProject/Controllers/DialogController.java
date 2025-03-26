@@ -1,14 +1,16 @@
-/*
 package englishProject.Controllers;
 
+import englishProject.Jeu;
 import englishProject.database.QuestionDAO;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 import java.awt.*;
 import java.util.ArrayList;
+import java.util.List;
 
 public class DialogController {
 
@@ -25,7 +27,25 @@ public class DialogController {
     @FXML
     ChoiceBox<Integer> nbQuestion;
 
-    public void initialize(){
+    @FXML private ComboBox<String> zoneComboBox;
+    @FXML private ComboBox<String> themeComboBox;
+    @FXML private Button cancelButton;
+    @FXML private Button confirmButton;
+    // Instance unique pour le Singleton
+    private static MainController instance;
+
+    @FXML
+    public void initialize() {
+        // Initialisation des valeurs dans les ComboBox
+        java.util.List<String> zones = QuestionDAO.getAllZones();
+        zones.addFirst("All");
+        List<String> themes = QuestionDAO.getAllThemes();
+        themes.addFirst("All");
+        zoneComboBox.getItems().addAll(zones);
+        themeComboBox.getItems().addAll(themes);
+    }
+
+    /*public void initialize(){
         themeLabel.setText("Theme");
         ArrayList<String> themes = QuestionDAO.getAllThemes();
         for (String them : themes){
@@ -41,7 +61,7 @@ public class DialogController {
         for (int i=1; i<=nb; i++){
             nbQuestion.getItems().add(i);
         }
-    }
+    }*/
 
 
     public String getResultTheme(){
@@ -68,17 +88,14 @@ public class DialogController {
         return res;
     }
 
-
-
-        public static void showAlert(String title, String message){
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle(title);
-            alert.setHeaderText(null);
-            alert.setContentText(message);
-            alert.showAndWait();
-        }
-
+    public static void showAlert(String title, String message){
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
+
+
 }
-*/

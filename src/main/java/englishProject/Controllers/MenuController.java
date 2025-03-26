@@ -39,12 +39,16 @@ public class MenuController implements Observer {
     @FXML MenuItem choose_nb_question;
     @FXML MenuItem show_course;
     @FXML MenuBar menuBar;
+    private boolean isGame; // true -> affiche "course" ; false -> affiche "quiz"
 
     @FXML
     private CheckMenuItem checkPlayersStats;
     @FXML
     private CheckMenuItem checkShowStats;
 
+    public void setIsGame(boolean isGame) {
+        this.isGame = isGame;
+    }
 
     public void quit(){
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
@@ -67,30 +71,21 @@ public class MenuController implements Observer {
             fxmlLoader.setLocation(getClass().getResource("/views/dialog-view.fxml"));
             DialogPane dialogPane = fxmlLoader.load();
 
-/*
             DialogController controller = fxmlLoader.getController();
-*/
+
             Dialog<ButtonType> dialog = new Dialog<>();
             dialog.setDialogPane(dialogPane);
             dialog.setTitle("Create New Game");
             dialog.setHeaderText("Create New Game");
-            Image image = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/write.png")));
-            ImageView iv = new ImageView(image);
-            iv.setFitHeight(50);
-            iv.setFitWidth(50);
-            iv.setPreserveRatio(true);
-            dialog.setGraphic(iv);
             Optional<ButtonType> result = dialog.showAndWait();
             if (result.isPresent() && result.get() == ButtonType.OK) {
-                /*String theme = controller.getResultTheme();
+                String theme = controller.getResultTheme();
                 String zone = controller.getResultZone();
-                int nbQuestion = controller.getResultNbQuestion();*/
+                int nbQuestion = controller.getResultNbQuestion();
             }
 
         } catch (Exception e) {
-/*
             DialogController.showAlert("Not an integer", "There was an error in the game creation, please try again");
-*/
             throw new RuntimeException(e);
         }
 

@@ -47,14 +47,19 @@ public class MainController {
         return instance;
     }
 
-    @FXML
-    public void startQuiz() {
+    @FXML public void start() {
+        Stage stage = (Stage) startButton.getScene().getWindow();
+        startQuiz(stage);
+    }
+
+    public void startQuiz(Stage stage) {
         // Vérifie que l'utilisateur a bien sélectionné une zone et un thème
         String selectedZone = zoneComboBox.getValue();
         String selectedTheme = themeComboBox.getValue();
 
         if (selectedZone == null || selectedTheme == null) {
-            System.out.println("Please select a geographical zone and a theme.");
+            selectedZone = "All";
+            selectedTheme = "All";
         }
 
         jeu.newJeu(selectedZone, selectedTheme);
@@ -78,7 +83,6 @@ public class MainController {
             root.setTop(menu);
 
             // Afficher la nouvelle scène
-            Stage stage = (Stage) startButton.getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.show();
             stage.setFullScreen(true);
