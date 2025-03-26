@@ -1,17 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
 
-<VBox alignment="CENTER" spacing="15" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="englishProject.Controllers.MainController">
-    <Text styleClass="title" text="English Culture Quiz" />
-    <ComboBox fx:id="zoneComboBox" promptText="Choisir la zone géographique" />
-    <ComboBox fx:id="themeComboBox" promptText="Choisir le thème" />
-    <Button onAction="#startQuiz" text="Démarrer le quiz" />
-    <Button onAction="#openCourse" text="Accéder aux cours" />
-   <padding>
-      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-   </padding>
-</VBox>
+<MenuBar xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="englishProject.Controllers.MenuController"
+         styleClass="menu-bar">
+
+    <Menu text="Menu" styleClass="menu">
+        <MenuItem fx:id="newG" onAction="#newGame" text="New game" />
+        <MenuItem fx:id="quit" onAction="#quit" text="Quit" />
+    </Menu>
+    <Menu text="Course" styleClass="menu-item">
+        <MenuItem fx:id="show_course" onAction="#showCourse" text="Course" />
+    </Menu>
+
+</MenuBar>

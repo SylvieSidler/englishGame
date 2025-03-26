@@ -20,7 +20,7 @@ public class GameController implements Observer {
         @FXML
         private Label correctionLabel;
         @FXML
-        private Button next;
+        private Button nextButton;
         @FXML
         private Label statsLabel;
 
@@ -30,20 +30,24 @@ public class GameController implements Observer {
 
         @FXML
         private void submit() {
-            String answer = answerField.getText().trim();
-            String correction = currentRiddle.getAnswer(); // Correction basée sur la réponse correcte de l'énigme
+            String answer = answerField.getText().trim(); // réponse donnée par le joueur
+            // TODO : faire un correction dans Jeu : correct(answer) -> True, False puis False -> error++
+            String correction = jeu.isCorrect(answer);
 
-            if (answer.equalsIgnoreCase(correction)) { // Réponse correcte
-                correctionLabel.setText("Well done, that's correct! \n" + correction);
-                submit.setDisable(true);
+            if (! correction.isEmpty()) { // Réponse correcte
+                correctionLabel.setText("Well done, that's correct! \nIt's : " + correction);
                 correctionLabel.setVisible(true);
-                jeu.incrementGamesWon();
-            } else if (errors < 4) { // Permet à l'utilisateur de réessayer
+                submit.setDisable(true);
+                nextButton.setDisable(false);
+            } else if (errors < 4) { // réessayer
                 errors++;
-                correctionLabel.setText("Not quite, try again!");
+                int remaining = 5-errors;
+                correctionLabel.setText("Not quite, try again! (" + remaining + " remainig tries)");
+                correctionLabel.setVisible(true);
             } else if (errors == 4) { // Après 4 essais, afficher la réponse correcte
                 submit.setDisable(true);
-                correctionLabel.setText("Well, you really should review that in the course section... Here's the answer :\n" + correction);
+                nextButton.setDisable(false);
+                correctionLabel.setText("Well, you really should review that in the course section... \nHere's the answer : " + currentRiddle.getAnswer() + "\n" + currentRiddle.getExplanation());
                 jeu.incrementGamesPlayed();
             }
         }
@@ -52,15 +56,25 @@ public class GameController implements Observer {
         private void next() {
             errors = 0;
             correctionLabel.setVisible(false);
-            next.setDisable(true);
+            correctionLabel.setText("");
+            nextButton.setDisable(true);
+            submit.setDisable(false);
             jeu.nextRiddle(); // Avancer à l'énigme suivante
+            currentRiddle = jeu.getCurrentRiddle(); // Initialiser avec la première énigme
             reagir();
         }
 
         private void majPhoto() {
             // Utilisation de chemin relatif pour l'image (assurez-vous que l'image est présente dans le bon répertoire)
-            String imagePath = currentRiddle.getImagePath(); // Supposons que l'énigme ait un chemin d'image
-            imageHint.setImage(new Image(imagePath));
+            System.out.println("image " + jeu.getCurrentRiddle().getAnswer() + " : " + jeu.getCurrentRiddle().getImagePath());
+            String imagePath = currentRiddle.getImagePath();
+            try {
+                imageHint.setImage(new Image(imagePath));
+            } catch (Exception e) {
+                imagePath = "/images/404.png";
+                imageHint.setImage(new Image(imagePath));
+                throw new RuntimeException(e);
+            }
         }
 
         @Override
@@ -79,7 +93,11 @@ public class GameController implements Observer {
         public void setJeu(Jeu jeu) {
             this.jeu = jeu;
             currentRiddle = jeu.getCurrentRiddle(); // Initialiser avec la première énigme
-            majPhoto(); // Mettre à jour l'image de la première énigme
+            if (currentRiddle == null) {
+                System.out.println("pas de current riddle, indice dans Jeu : " + jeu.getCurrentIndex());
+            } else {
+                majPhoto(); // Mettre à jour l'image de la première énigme
+            }
             updateStats(); // Initialiser les statistiques
         }
 

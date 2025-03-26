@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ButtonType?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.DialogPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<DialogPane fx:id="dialogPane" prefHeight="283.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="englishProject.Controllers.DialogController">
+    <content>
+        <GridPane alignment="CENTER" hgap="5.0" style="-fx-padding: 20" vgap="5.0">
+            <children>
+                <Label fx:id="gridSizeLabel" GridPane.rowIndex="1" />
+                <Label fx:id="themeLabel" GridPane.rowIndex="3" />
+                <ChoiceBox fx:id="theme" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <Label fx:id="limitedTimeLabel" GridPane.rowIndex="2" />
+                <ChoiceBox fx:id="time" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <ChoiceBox fx:id="grid_size" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <ChoiceBox fx:id="team1" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                <ChoiceBox fx:id="team2" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                <Label fx:id="team1Label" GridPane.rowIndex="4" />
+                <Label fx:id="team2Label" GridPane.rowIndex="5" />
+            </children>
+            <columnConstraints>
+                <ColumnConstraints minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints />
+                <ColumnConstraints />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+            </rowConstraints></GridPane>
+    </content>
+
+    <buttonTypes>
+        <ButtonType fx:constant="OK" />
+        <ButtonType fx:constant="CLOSE" />
+    </buttonTypes>
+</DialogPane>
