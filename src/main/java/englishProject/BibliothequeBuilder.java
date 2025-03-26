@@ -4,7 +4,7 @@ import englishProject.database.QuestionDAO;
 
 public class BibliothequeBuilder {
 
-    public void createDatabase() {
+    public static void createDatabase() {
 
         /// zone : ('GB', 'USA', 'Australie', 'Irlande', 'Canada', 'Nouvelle-Zélande')
 
@@ -35,7 +35,7 @@ public class BibliothequeBuilder {
                 "Brooklyn Bridge",
                 "The Brooklyn Bridge is a cable-stayed suspension bridge in New York City, spanning the East River between the boroughs of Manhattan and Brooklyn. Opened on May 24, 1883, the Brooklyn Bridge was the first fixed crossing of the East River. It was also the longest suspension bridge in the world at the time of its opening, with a main span of 1,595.5 feet (486.3 m) and a deck 127 ft (38.7 m) above Mean High Water. The span was originally called the New York and Brooklyn Bridge or the East River Bridge but was officially renamed the Brooklyn Bridge in 1915.",
                 "monuments",
-                "USA")
+                "USA");
 
         QuestionDAO.addQuestion(
                 "/images/Buckingham_Palace.jpg",
@@ -158,7 +158,7 @@ public class BibliothequeBuilder {
                 "/images/grand_canyon.jpg",
                 "Grand Canyon",
                 "Grand Canyon (Arizona) is a breathtaking natural wonder, known for its vast size and stunning landscapes. It is 277 miles (446 km) long, up to 18 miles (29 km) wide and attains a depth of over a mile (6,093 feet or 1,857 meters).",
-                "places";
+                "places",
                 "USA");
 
         QuestionDAO.addQuestion(
@@ -229,8 +229,7 @@ public class BibliothequeBuilder {
                 "London Eye",
                 "London Eye is a giant Ferris wheel on the South Bank of the Thames, offering panoramic views of London",
                 "monuments",
-                "England",
-                );
+                "England");
 
         QuestionDAO.addQuestion(
                 "/images/london_tower.jpg",
@@ -257,7 +256,7 @@ public class BibliothequeBuilder {
         QuestionDAO.addQuestion(
                 "/images/maison_blanche.jpg",
                 "White House",
-                "White House (Washington, D.C.) is the official residence and workplace of the president of the United States. Located at 1600 Pennsylvania Avenue NW in Washington, D.C., it has served as the residence of every U.S. president since John Adams in 1800 when the national capital was moved from Philadelphia.
+                "White House (Washington, D.C.) is the official residence and workplace of the president of the United States. Located at 1600 Pennsylvania Avenue NW in Washington, D.C., it has served as the residence of every U.S. president since John Adams in 1800 when the national capital was moved from Philadelphia.",
                 "monuments",
                 "USA");
 
@@ -325,7 +324,7 @@ public class BibliothequeBuilder {
                 "Australia");
 
         QuestionDAO.addQuestion(
-                "/images/Pygargue_tete_blanche.jpg"
+                "/images/Pygargue_tete_blanche.jpg",
                 "Bald eagle",
                 "Bald eagle is the symbole of the USA.",
                 "animals",
@@ -336,9 +335,7 @@ public class BibliothequeBuilder {
                 "Quokka",
                 "Quokka is a famous animal from Australia",
                 "animals",
-                "Australia"
-
-                "England");
+                "Australia");
 
         QuestionDAO.addQuestion(
                 "/images/rotorua.jpg",
