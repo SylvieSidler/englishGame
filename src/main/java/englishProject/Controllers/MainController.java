@@ -20,11 +20,13 @@ public class MainController {
     @FXML private ComboBox<String> themeComboBox;
     @FXML private Button startButton;
     @FXML private Button courseButton;
+    private Jeu jeu;
 
     @FXML
     public void initialize() {
-        // Initialisation des valeurs dans les ComboBox
+        jeu = new Jeu();
 
+        // Initialisation des valeurs dans les ComboBox
         List<String> zones = QuestionDAO.getAllZones();
         zones.addFirst("All");
         List<String> themes = QuestionDAO.getAllThemes();
@@ -43,8 +45,7 @@ public class MainController {
             System.out.println("Please select a geographical zone and a theme.");
         }
 
-        // Création du jeu avec les questions filtrées
-        Jeu jeu = new Jeu();
+        jeu.newJeu(selectedZone, selectedTheme);
 
         // Charger l'interface du quiz
         try {
@@ -78,8 +79,18 @@ public class MainController {
     public void openCourse() {
         // Charger la vue des cours
         try {
+            BorderPane root = new BorderPane();
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/course-view.fxml"));
-            Parent root = loader.load();
+            Parent course = loader.load();
+
+            FXMLLoader loaderMenu = new FXMLLoader(getClass().getResource("/views/menu-view.fxml"));
+            Parent menu = loaderMenu.load();
+            MenuController menuController = loaderMenu.getController();
+            menuController.setJeu(jeu);
+
+            root.setCenter(course);
+            root.setTop(menu);
 
             // Afficher la nouvelle scène
             Stage stage = (Stage) courseButton.getScene().getWindow();

@@ -38,7 +38,7 @@ public class CourseController {
             // Theme selection ComboBox
             ComboBox<String> themeComboBox = new ComboBox<>();
             themeComboBox.getItems().addAll(themes);
-            themeComboBox.setValue("All");
+            themeComboBox.setPromptText("Select a theme");
             themeComboBox.setOnAction(event -> loadQuestions(zone));
 
             // ListView to display riddles

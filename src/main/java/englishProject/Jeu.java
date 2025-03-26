@@ -12,25 +12,27 @@ import englishProject.database.QuestionDAO; // Accès à la base de données
 
 public class Jeu {
 
-    private final ArrayList<Riddle> riddles;  // Liste ordonnée des énigmes
+    private ArrayList<Riddle> riddles;  // Liste ordonnée des énigmes
     private int currentIndex;      // Index de l'énigme actuelle
     private ArrayList<Integer> indexes; // liste des indexes random
     private int gamesPlayed;       // Nombre de parties jouées
     private int gamesWon;          // Nombre de parties gagnées
     private final ArrayList<Observer> observers;
 
-
     // Constructeur
     public Jeu() {
         riddles = new ArrayList<>();
         this.observers = new ArrayList<>();
-        loadRiddlesFromDatabase();  // Charger dans this.riddles les énigmes depuis la DB
-        newJeu();
-    }
-
-    public void newJeu() {
         gamesPlayed = 0;
         gamesWon = 0;
+        // loadRiddlesFromDatabase();  // Charger dans this.riddles les énigmes depuis la DB
+        // newJeu();
+    }
+
+    public void newJeu(String theme, String zone) {
+        gamesPlayed = 0;
+        gamesWon = 0;
+        this.riddles = QuestionDAO.getRiddlesByZoneAndTheme(zone, theme);
         int max = this.riddles.size();
         if (indexes == null) {
             indexes = IntStream.range(0, max) // Generates an IntStream of values from 0 to max - 1.

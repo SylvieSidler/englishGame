@@ -140,7 +140,7 @@
     -fx-font-family: Verdana;
     -fx-text-fill: white;
     -fx-background-color: #003F73;  /* Dark Blue */
-    -fx-padding: 5px;
+    -fx-padding: 15px;
     -fx-border-color: #0078D7;
     -fx-border-width: 1px;
 }
@@ -149,7 +149,8 @@
 .menu {
     -fx-background-color: transparent;
     -fx-text-fill: white;
-    -fx-font-size: 16px;
+    -fx-font-size: 18px;
+    -fx-padding: 5px 10px;
 }
 
 /* Hover effect for Menu */
@@ -157,11 +158,19 @@
     -fx-background-color: #005A9E;
 }
 
+.menu:selected {
+    -fx-background-color: #0078D7;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 5px 10px;
+}
+
 /* Styling for MenuItems */
 .menu-item {
     -fx-background-color: white;
     -fx-text-fill: black;
-    -fx-font-size: 13px;
+    -fx-font-size: 16px;
     -fx-padding: 5px 10px;
 }
 

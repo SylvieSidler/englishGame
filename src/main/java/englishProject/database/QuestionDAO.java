@@ -12,7 +12,7 @@ public class QuestionDAO {
     // Méthode pour récupérer toutes les énigmes depuis la base de données
     public static ArrayList<Riddle> getAllRiddles() {
         ArrayList<Riddle> riddles = new ArrayList<>();
-        String query = "SELECT image_path, answer, explanation, theme, zone FROM questions";
+        String query = "SELECT DISTINCT image_path, answer, explanation, theme, zone FROM questions";
 
         try (Connection conn = DriverManager.getConnection(DB_URL);
              Statement stmt = conn.createStatement();
@@ -153,8 +153,10 @@ public class QuestionDAO {
         return zones;
     }
 
-    public static List<Riddle> getRiddlesByZoneAndTheme(String zone, String theme) {
-        String query = "SELECT image_path, answer, explanation, theme, zone FROM questions WHERE 1=1";
+    public static ArrayList<Riddle> getRiddlesByZoneAndTheme(String zone, String theme) {
+        ArrayList<Riddle> riddles = new ArrayList<>();
+
+        String query = "SELECT DISTINCT image_path, answer, explanation, theme, zone FROM questions WHERE 1=1";
 
         if (!"All".equals(zone)) {
             query += " AND zone = ?";
@@ -171,7 +173,6 @@ public class QuestionDAO {
             if (!"All".equals(theme)) stmt.setString(paramIndex, theme);
 
             ResultSet rs = stmt.executeQuery();
-            List<Riddle> riddles = new ArrayList<>();
 
             while (rs.next()) {
                 riddles.add(new Riddle(
@@ -189,6 +190,5 @@ public class QuestionDAO {
             return new ArrayList<>();
         }
     }
-
 
 }

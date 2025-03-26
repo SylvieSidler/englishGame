@@ -46,6 +46,7 @@ public class GameController implements Observer {
                 correctionLabel.setVisible(true);
             } else if (errors == 4) { // Après 4 essais, afficher la réponse correcte
                 submit.setDisable(true);
+                nextButton.setDisable(false);
                 correctionLabel.setText("Well, you really should review that in the course section... \nHere's the answer : " + currentRiddle.getAnswer() + "\n" + currentRiddle.getExplanation());
                 jeu.incrementGamesPlayed();
             }
@@ -55,18 +56,25 @@ public class GameController implements Observer {
         private void next() {
             errors = 0;
             correctionLabel.setVisible(false);
+            correctionLabel.setText("");
             nextButton.setDisable(true);
             submit.setDisable(false);
             jeu.nextRiddle(); // Avancer à l'énigme suivante
             currentRiddle = jeu.getCurrentRiddle(); // Initialiser avec la première énigme
-            System.out.println(currentRiddle.getAnswer());
             reagir();
         }
 
         private void majPhoto() {
             // Utilisation de chemin relatif pour l'image (assurez-vous que l'image est présente dans le bon répertoire)
+            System.out.println("image " + jeu.getCurrentRiddle().getAnswer() + " : " + jeu.getCurrentRiddle().getImagePath());
             String imagePath = currentRiddle.getImagePath();
-            imageHint.setImage(new Image(imagePath));
+            try {
+                imageHint.setImage(new Image(imagePath));
+            } catch (Exception e) {
+                imagePath = "/images/404.png";
+                imageHint.setImage(new Image(imagePath));
+                throw new RuntimeException(e);
+            }
         }
 
         @Override
