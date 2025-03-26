@@ -1,17 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.image.*?>
 
-<VBox alignment="CENTER" spacing="15" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="englishProject.Controllers.CourseController">
-
-    <TabPane fx:id="zoneTabPane" tabClosingPolicy="UNAVAILABLE">
-        <!-- Les onglets seront ajoutés dynamiquement depuis le contrôleur -->
-    </TabPane>
-
-</VBox>
+<TabPane BorderPane.alignment="CENTER" prefHeight="800" styleClass="tab-pane" maxHeight="Infinity"
+        stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="englishProject.Controllers.CourseController"
+         fx:id="zoneTabPane" tabClosingPolicy="UNAVAILABLE">
+    <!-- Les onglets seront ajoutés dynamiquement depuis le contrôleur -->
+</TabPane>
 
 
 <!-- <VBox alignment="CENTER" spacing="15" stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">

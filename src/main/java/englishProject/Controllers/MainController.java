@@ -1,15 +1,18 @@
 package englishProject.Controllers;
 
 import englishProject.database.QuestionDAO;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import englishProject.Jeu;
+import javafx.scene.control.TabPane;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.scene.Parent;
+import javafx.geometry.Pos;
 
 import java.io.IOException;
 import java.util.List;
@@ -79,10 +82,12 @@ public class MainController {
     public void openCourse() {
         // Charger la vue des cours
         try {
+            Stage stage = (Stage) courseButton.getScene().getWindow();
+
             BorderPane root = new BorderPane();
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/course-view.fxml"));
-            Parent course = loader.load();
+            TabPane course = loader.load();
 
             FXMLLoader loaderMenu = new FXMLLoader(getClass().getResource("/views/menu-view.fxml"));
             Parent menu = loaderMenu.load();
@@ -91,10 +96,15 @@ public class MainController {
 
             root.setCenter(course);
             root.setTop(menu);
+            BorderPane.setAlignment(course, Pos.CENTER);
+            course.setMaxHeight(Double.MAX_VALUE);
+            root.setMaxHeight(Double.MAX_VALUE);
+
 
             // Afficher la nouvelle scène
-            Stage stage = (Stage) courseButton.getScene().getWindow();
             stage.setScene(new Scene(root));
+            stage.setWidth(1200);
+            stage.setHeight(800);
             stage.show();
             stage.setFullScreen(true);
         } catch (IOException e) {

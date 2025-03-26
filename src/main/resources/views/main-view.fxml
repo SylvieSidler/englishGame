@@ -10,7 +10,7 @@
       <VBox.margin>
          <Insets bottom="50.0" />
       </VBox.margin></Text>
-    <ComboBox fx:id="zoneComboBox" promptText="Choose the geographical area" />
+    <ComboBox fx:id="zoneComboBox" promptText="Choose the geographical area" styleClass="combo-box" />
     <ComboBox fx:id="themeComboBox" promptText="Choose a theme" />
     <Button fx:id="startButton" onAction="#startQuiz" text="Start quiz" />
     <Button fx:id="courseButton" onAction="#openCourse" text="Go to the course">

@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 import java.util.HashMap;
@@ -20,7 +21,7 @@ public class CourseController {
     @FXML private TabPane zoneTabPane;
 
     private final Map<String, ComboBox<String>> themeComboBoxes = new HashMap<>();
-    private final Map<String, ListView<VBox>> listViewMap = new HashMap<>();
+    private final Map<String, ListView<HBox>> listViewMap = new HashMap<>();
 
     @FXML
     public void initialize() {
@@ -33,20 +34,27 @@ public class CourseController {
             Tab tab = new Tab(zone);
 
             VBox contentBox = new VBox(10);
+            VBox.setVgrow(contentBox, javafx.scene.layout.Priority.ALWAYS);
             contentBox.setPadding(new javafx.geometry.Insets(10));
 
             // Theme selection ComboBox
             ComboBox<String> themeComboBox = new ComboBox<>();
             themeComboBox.getItems().addAll(themes);
             themeComboBox.setPromptText("Select a theme");
+            themeComboBox.getStyleClass().add("combo-box");
             themeComboBox.setOnAction(event -> loadQuestions(zone));
 
             // ListView to display riddles
-            ListView<VBox> listView = new ListView<>();
+            ListView<HBox> listView = new ListView<>();
+            VBox.setVgrow(listView, javafx.scene.layout.Priority.ALWAYS);
 
             contentBox.getChildren().addAll(themeComboBox, listView);
             tab.setContent(contentBox);
             zoneTabPane.getTabs().add(tab);
+
+            zoneTabPane.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
+            zoneTabPane.setMaxHeight(Double.MAX_VALUE);
+            VBox.setVgrow(zoneTabPane, javafx.scene.layout.Priority.ALWAYS);
 
             // Store references
             themeComboBoxes.put(zone, themeComboBox);
@@ -65,7 +73,7 @@ public class CourseController {
         List<Riddle> riddles = QuestionDAO.getRiddlesByZoneAndTheme(zone, selectedTheme);
 
         // Get the ListView for the selected zone
-        ListView<VBox> listView = listViewMap.get(zone);
+        ListView<HBox> listView = listViewMap.get(zone);
         if (listView == null) return;
 
         // Clear previous riddles
@@ -91,13 +99,15 @@ public class CourseController {
         }*/
     }
 
-    private VBox createRiddleItem(Riddle riddle) {
-        VBox riddleBox = new VBox(10);
+    private HBox createRiddleItem(Riddle riddle) {
+        HBox riddleBox = new HBox(10);
 
         Label answerLabel = new Label(riddle.getAnswer());
+        Label labelZoneTheme = new Label(riddle.getZone()+" - "+riddle.getTheme());
 
         riddleBox.getStyleClass().add("riddle-box");
         answerLabel.getStyleClass().add("answer-label");
+        labelZoneTheme.getStyleClass().add("labelZoneTheme");
 
         ImageView imageView = new ImageView();
         imageView.setFitWidth(300);
@@ -112,9 +122,12 @@ public class CourseController {
         }
 
         Label explanationLabel = new Label(riddle.getExplanation());
+        explanationLabel.getStyleClass().add("label");
         explanationLabel.setWrapText(true);
 
-        riddleBox.getChildren().addAll(answerLabel, imageView, explanationLabel);
+        VBox explanationBox = new VBox(10);
+        explanationBox.getChildren().addAll(answerLabel, labelZoneTheme, explanationLabel);
+        riddleBox.getChildren().addAll(imageView, explanationBox);
         return riddleBox;
     }
 }
