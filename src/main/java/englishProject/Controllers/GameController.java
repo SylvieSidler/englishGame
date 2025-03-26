@@ -93,7 +93,7 @@ public class GameController implements Observer {
             this.jeu = jeu;
             currentRiddle = jeu.getCurrentRiddle(); // Initialiser avec la première énigme
             if (currentRiddle == null) {
-                System.out.println("pas de current riddle, indice dans Jeu : " + jeu.getCurrentIndex());
+                System.out.println("current riddle == null (GameController.setJeu())");
             } else {
                 majPhoto(); // Mettre à jour l'image de la première énigme
             }

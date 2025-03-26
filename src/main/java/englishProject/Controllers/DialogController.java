@@ -102,8 +102,10 @@ public class DialogController {
         stage.close();
     }
     @FXML public void createNewGame() {
-        Stage stage = (Stage) cancelButton.getScene().getWindow();
+        Stage stage = Jeu.getInstance().getStage();
         MainController.getInstance().openQuiz(stage);
+        stage = (Stage) cancelButton.getScene().getWindow();
+        stage.close();
     }
 
 

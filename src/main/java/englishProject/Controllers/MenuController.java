@@ -52,8 +52,7 @@ public class MenuController implements Observer {
     }
 
 
-    public void newGame() {
-        ArrayList<Observer> observers = jeu.getObservers();
+    public void newGame() { // FIXME la fonction entière est shit
         try {
             FXMLLoader fxmlLoader = new FXMLLoader();
             fxmlLoader.setLocation(getClass().getResource("/views/dialog-view.fxml"));

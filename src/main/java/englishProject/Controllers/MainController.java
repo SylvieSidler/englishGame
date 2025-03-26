@@ -28,7 +28,6 @@ public class MainController {
     @FXML private Button courseButton;
     private String selectedTheme;
     private String selectedZone;
-    private final Jeu jeu = new Jeu();
 
 
     public void initialize() {
@@ -48,27 +47,33 @@ public class MainController {
         return instance;
     }
 
+
     @FXML private void start() { // to start the quiz
-        Stage stage = (Stage) startButton.getScene().getWindow();
+        setJeuStage();
+        Stage stage = Jeu.getInstance().getStage();
 
         // Vérifie que l'utilisateur a bien sélectionné une zone et un thème
         selectedZone = zoneComboBox.getValue();
         selectedTheme = themeComboBox.getValue();
+        openQuiz(stage);
+    }
 
+    @FXML
+    public void course() { // to start the course
+        setJeuStage();
+        Stage stage = Jeu.getInstance().getStage();
+        openCourse(stage);
+    }
+
+
+    public void openQuiz(Stage stage) { // open the quiz view
         if (selectedZone == null || selectedTheme == null) {
             selectedZone = "All";
             selectedTheme = "All";
         }
+        System.out.println("zone : " + selectedZone + ", theme : " + selectedTheme);
 
-        openQuiz(stage);
-    }
-
-
-    public void openQuiz(Stage stage) {
-
-        jeu.newJeu(selectedZone, selectedTheme);
-
-        // Charger l'interface du quiz
+        Jeu.getInstance().newJeu(selectedZone, selectedTheme);
         try {
             BorderPane root = new BorderPane();
 
@@ -76,12 +81,12 @@ public class MainController {
             Parent game = loaderGame.load();
             // Passer l'instance du jeu au contrôleur du quiz
             GameController gameController = loaderGame.getController();
-            gameController.setJeu(jeu);
+            gameController.setJeu(Jeu.getInstance());
 
             FXMLLoader loaderMenu = new FXMLLoader(getClass().getResource("/views/menu-view.fxml"));
             Parent menu = loaderMenu.load();
             MenuController menuController = loaderMenu.getController();
-            menuController.setJeu(jeu);
+            menuController.setJeu(Jeu.getInstance());
             menuController.setGameOrCourse("isQuiz");
 
             root.setCenter(game);
@@ -96,14 +101,8 @@ public class MainController {
         }
     }
 
-    @FXML
-    public void course() {
-        Stage stage = (Stage) courseButton.getScene().getWindow();
-        openCourse(stage);
-    }
 
-    public void openCourse(Stage stage) {
-        // Charger la vue des cours
+    public void openCourse(Stage stage) { // open the course view
         try {
             BorderPane root = new BorderPane();
 
@@ -113,7 +112,7 @@ public class MainController {
             FXMLLoader loaderMenu = new FXMLLoader(getClass().getResource("/views/menu-view.fxml"));
             Parent menu = loaderMenu.load();
             MenuController menuController = loaderMenu.getController();
-            menuController.setJeu(jeu);
+            menuController.setJeu(Jeu.getInstance());
             menuController.setGameOrCourse("isCourse");
 
             root.setCenter(course);
@@ -132,6 +131,11 @@ public class MainController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    private void setJeuStage() {
+        Jeu.getInstance().setStage((Stage) startButton.getScene().getWindow());
+        System.out.println(Jeu.getInstance().getStage());
     }
 
 }

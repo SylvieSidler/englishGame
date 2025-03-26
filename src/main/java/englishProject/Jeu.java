@@ -2,15 +2,18 @@ package englishProject;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
-import java.util.Random;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import englishProject.Controllers.MainController;
 import englishProject.database.QuestionDAO; // Accès à la base de données
+import javafx.stage.Stage;
 
 
 public class Jeu {
+
+    // Instance unique pour le Singleton
+    private static Jeu instance;
 
     private ArrayList<Riddle> riddles;  // Liste ordonnée des énigmes
     private int currentIndex;      // Index de l'énigme actuelle
@@ -18,6 +21,7 @@ public class Jeu {
     private int gamesPlayed;       // Nombre de parties jouées
     private int gamesWon;          // Nombre de parties gagnées
     private final ArrayList<Observer> observers;
+    private static Stage stage;
 
     // Constructeur
     public Jeu() {
@@ -27,6 +31,13 @@ public class Jeu {
         gamesWon = 0;
         // loadRiddlesFromDatabase();  // Charger dans this.riddles les énigmes depuis la DB
         // newJeu();
+    }
+
+    public static Jeu getInstance() {
+        if (instance == null) {
+            instance = new Jeu();
+        }
+        return instance;
     }
 
     public void newJeu(String theme, String zone) {
@@ -41,14 +52,15 @@ public class Jeu {
         }
         Collections.shuffle(indexes);
         currentIndex = 0 ;
-        System.out.println(indexes);
+        System.out.println(riddles.size());
     }
 
+    public void setStage(Stage stages) {
+        stage = stages;
+    }
 
-    // Charger les énigmes depuis la base de données
-    private void loadRiddlesFromDatabase() {
-        List<Riddle> riddlesFromDb = QuestionDAO.getAllRiddles();  // Récupère toutes les énigmes
-        this.riddles.addAll(riddlesFromDb);
+    public Stage getStage() {
+        return stage;
     }
 
     // Retourne l'énigme actuelle
@@ -109,6 +121,7 @@ public class Jeu {
     public String isCorrect(String answer) {
         Riddle currentRiddle = getCurrentRiddle();
         String correction = currentRiddle.getAnswer(); // correction
+        System.out.println("mouhahahah je suis maléfique ._.");
 
         if (answer.equalsIgnoreCase(correction)) { // Réponse correcte
             incrementGamesWon(); // ++ won & played
