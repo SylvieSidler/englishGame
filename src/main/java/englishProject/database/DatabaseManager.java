@@ -1,9 +1,6 @@
 package englishProject.database;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 
 public class DatabaseManager {
     // Remplacer l'URL pour SQLite (base de données locale)
@@ -17,22 +14,29 @@ public class DatabaseManager {
         try (Connection conn = DriverManager.getConnection(URL);
              Statement stmt = conn.createStatement()) {
 
-            // Supprimer toutes les lignes et réinitialiser l'auto-incrémentation
-            String deleteDataSQL = "DELETE FROM questions;";
-            String resetAutoIncrementSQL = "DELETE FROM sqlite_sequence WHERE name='questions';";
-            String vacuumSQL = "VACUUM;";
-            stmt.execute(deleteDataSQL);
-            stmt.executeUpdate(resetAutoIncrementSQL);
-            stmt.execute(vacuumSQL);
+            // Vérifier si la table "questions" existe avant de supprimer les données
+            String checkTableExistsSQL = "SELECT name FROM sqlite_master WHERE type='table' AND name='questions';";
+            ResultSet rs = stmt.executeQuery(checkTableExistsSQL);
+
+            if (rs.next()) { // La table "questions" existe
+                // Supprimer toutes les lignes et réinitialiser l'auto-incrémentation
+                String deleteDataSQL = "DELETE FROM questions;";
+                String resetAutoIncrementSQL = "DELETE FROM sqlite_sequence WHERE name='questions';";
+                String vacuumSQL = "VACUUM;";
+                stmt.execute(deleteDataSQL);
+                stmt.executeUpdate(resetAutoIncrementSQL);
+                stmt.execute(vacuumSQL);
+            }
 
             // Créer la table si elle n'existe pas déjà
             String createTableSQL = "CREATE TABLE IF NOT EXISTS questions (" +
                     "id INTEGER PRIMARY KEY AUTOINCREMENT," +
-                    "image_path TEXT NOT NULL," +
+                    "image_path TEXT NOT NULL UNIQUE," + // Ajout de la contrainte UNIQUE
                     "answer TEXT NOT NULL," +
                     "explanation TEXT NOT NULL," +
                     "theme TEXT NOT NULL," +
-                    "zone TEXT NOT NULL CHECK (zone IN ('England', 'Scotland', 'USA', 'Australia', 'Ireland', 'Canada', 'New Zealand')))";
+                    "zone TEXT NOT NULL CHECK (zone IN ('England', 'Scotland', 'USA', 'Australia', 'Ireland', 'Canada', 'New Zealand'))" +
+                    ");";
             stmt.execute(createTableSQL);
 
             System.out.println("Base de données initialisée avec succès.");

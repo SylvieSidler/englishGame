@@ -433,6 +433,236 @@ public class BibliothequeBuilder {
                 "places",
                 "Ireland");
 
+        QuestionDAO.addQuestion(
+                "/images/Red_Deer.png",
+                "Red deer",
+                "The red deer is the largest deer in Britain and is an unmistakable icon of the Scottish Highlands.",
+                "animals",
+                "Scotland");
+
+        QuestionDAO.addQuestion(
+                "/images/Mountain_Hare.jpg",
+                "Mountain Hare",
+                "Mountain hares live in upland areas and are most common on heather moorland in Scotland.",
+                "animals",
+                "Scotland");
+
+        QuestionDAO.addQuestion(
+                "/images/Ptarmigan.jpg",
+                "Ptarmigan",
+                "Ptarmigan live in high mountains. The only place they are found in Britain is the Scottish Highlands.",
+                "animals",
+                "Scotland");
+
+        QuestionDAO.addQuestion(
+                "/images/Capercaillie.jpg",
+                "Capercaillie",
+                "The capercaillie is a huge woodland grouse. It is found in Scottish native pinewoods and in commercial conifer plantations.",
+                "animals",
+                "Scotland");
+        QuestionDAO.addQuestion(
+                "/images/Wildcat.jpeg",
+                "Wildcat",
+                "Rarer than the tiger, the wildcat is Britain's last native cat species. Since the 20th century it is found only north of the Central Belt in Scotland.",
+                "animals",
+                "Scotland");
+
+        QuestionDAO.addQuestion(
+                "/images/Red_Fox.jpg",
+                "Red Fox",
+                "The Red Fox is common throughout Ireland, and is a versatile species, adapting to many habitats.",
+                "animals",
+                "Ireland");
+
+
+        QuestionDAO.addQuestion(
+                "/images/Bank_Vole.jpg",
+                "Bank Vole",
+                "Bank voles have large ears (but not as large as mice) which distinguish them from other UK vole species.",
+                "animals",
+                "England");
+
+
+        QuestionDAO.addQuestion(
+                "/images/Red_Squirrel.jpg",
+                "Red Squirrel",
+                "Red squirrels were once widespread throughout Britain. There are still many places you can encounter them today from the conifer forests of Galloway,\n to the Atlantic hazel woodlands of Argyll, to the country estates of Tayside or the Caledonian pine forests of the Highlands",
+                "animals",
+                "Scotland");
+
+
+        QuestionDAO.addQuestion(
+                "/images/Pygmy_Shrew.jpg",
+                "Pygmy Shrew",
+                "The pygmy shrew is Ireland's smallest mammal measuring only between 4.5 and 6 cm with a long slender tail reaching up to 5 cm in length,\n fully grown adults will weigh less than 4 grams. ",
+                "animals",
+                "Ireland");
+
+        QuestionDAO.addQuestion(
+                "/images/Badger.jpg",
+                "Badger",
+                "The badger is Ireland’s largest mustelid, easily identified by its distinctive white head with two black stripes extending from the muzzle to the ears.",
+                "animals",
+                "Ireland");
+
+        QuestionDAO.addQuestion(
+                "/images/Connemara_Pony.jpg",
+                "Connemara Pony",
+                "The Connemara pony is a pony breed originating in Ireland. They are known for their athleticism, versatility and good disposition.",
+                "animals",
+                "Ireland");
+
+        QuestionDAO.addQuestion(
+                "/images/Greater_Horseshoe_Bat.jpg",
+                "Greater Horseshoe Bat",
+                "The greater horseshoe bat is one of the largest english bat species, the size of a small pear. It is one of two horseshoe species in England.",
+                "animals",
+                "England");
+
+
+        QuestionDAO.addQuestion(
+                "/images/Grey_Squirrel.jpg",
+                "Grey Squirrel",
+                "There are an estimated 2.7 million grey squirrels in the UK and the population is continuing to grow.",
+                "animals",
+                "England");
+
+        QuestionDAO.addQuestion(
+                "/images/Otter.jpg",
+                "Otter",
+                "Otter hotspots include the west coast of Wales and South West England.",
+                "animals",
+                "England");
+
+        QuestionDAO.addQuestion(
+                "/images/Wild_Boar.jpg",
+                "Wild Boar",
+                "Young wild boar are sometimes called humbugs due to their stripy coats, which serve as camouflage.",
+                "animals",
+                "England");
+
+        QuestionDAO.addQuestion(
+                "/images/Kiwi.jpg",
+                "Kiwi",
+                "Kiwi are flightless birds endemic to New Zealand of the order Apterygiformes.",
+                "animals",
+                "New Zealand");
+
+        QuestionDAO.addQuestion(
+                "/images/Tuatara.jpg",
+                "Tuatara",
+                "The tuatara is a species of reptile endemic to New Zealand.",
+                "animals",
+                "New Zealand");
+
+        QuestionDAO.addQuestion(
+                "/images/Yellow_eyed_Penguin.jpg",
+                "Yellow-eyed Penguin",
+                "The yellow-eyed penguin, known also as hoiho, is a species of penguin endemic to New Zealand.",
+                "animals",
+                "New Zealand");
+
+        QuestionDAO.addQuestion(
+                "/images/Hedgehog.jpg",
+                "Hedgehog",
+                "The Hedgehog (Erinaceous europaeus) is one of the most recognisable Irish animals. Their Irish name ‘An Gráinneog’ means ‘little ugly one’.",
+                "animals",
+                "New Zealand");
+
+        QuestionDAO.addQuestion(
+                "/images/Skink.jpg",
+                "Skink",
+                "Skinks are a type of lizard belonging to the family Scincidae, a family in the infraorder Scincomorpha.",
+                "animals",
+                "New Zealand");
+
+        QuestionDAO.addQuestion(
+                "/images/Moraine_Lake.jpg",
+                "Moraine Lake",
+                "Moraine Lake is a snow and glacially fed lake in Banff National Park, 14 kilometres (8.7 mi) outside the village of Lake Louise, Alberta, Canada.",
+                "places",
+                "Canada");
+
+        QuestionDAO.addQuestion(
+                "/images/Bay_of_Fundy.jpg",
+                "Bay of Fundy",
+                "The Bay of Fundy (French: Baie de Fundy) is a bay between the Canadian provinces of New Brunswick and Nova Scotia,\n with a small portion touching the U.S. state of Maine.",
+                "places",
+                "Canada");
+
+        QuestionDAO.addQuestion(
+                "/images/Signal_Hill.jpg",
+                "Signal Hill",
+                "Signal Hill was designated in 1951 as a National Historic Site because of its significance to the military and communications history of Canada.",
+                "places",
+                "Canada");
+
+        QuestionDAO.addQuestion(
+                "/images/Whistler.jpg",
+                "Whistler",
+                "Over two million people visit Whistler annually, primarily for alpine skiing and snowboarding and, in the summer, mountain biking at Whistler Blackcomb.",
+                "places",
+                "Canada");
+
+        QuestionDAO.addQuestion(
+                "/images/Jasper_National_Park.jpeg",
+                "Jasper National Park",
+                "Jasper National Park, in Alberta, Canada, is the largest national park within Alberta's Rocky Mountains, spanning 11,000 km2.",
+                "places",
+                "Canada");
+
+
+        QuestionDAO.addQuestion(
+                "/images/Great_Barrier_Reef.jpg",
+                "Great Barrier Reef",
+                "The Great Barrier Reef is the world's largest coral reef system, \n composed of over 2,900 individual reefs and 900 islands stretching for over 2,300 kilometres \n over an area of approximately 344,400 square kilometres.",
+                "places",
+                "Australia");
+        QuestionDAO.addQuestion(
+                "/images/Organ_Pipes.jpg",
+                "Organ Pipes National Park",
+                "The Organ Pipes National Park, abbreviated as OPNP, is a national park located in the Central region of Victoria, Australia.",
+                "places",
+                "Australia");
+
+        QuestionDAO.addQuestion(
+                "/images/Whitehaven_Beach.jpg",
+                "Whitehaven Beach",
+                "Whitehaven Beach is on Whitsunday Island, Queensland, Australia.\n The beach is seven kilometres in length and is famous for its white silica sands and turquoise water.",
+                "places",
+                "Australia");
+
+        QuestionDAO.addQuestion(
+                "/images/Wineglass_Bay.jpg",
+                "Wineglass Bay",
+                "Known for its crystal-clear waters, white sandy beaches, and the dramatic granite peaks of the Hazards mountain range,\n Wineglass Bay attracts visitors from all over the globe.",
+                "places",
+                "Australia");
+
+        QuestionDAO.addQuestion(
+                "/images/Skull_Rock.jpg",
+                "Skull Rock",
+                "Cleft Island, also known as Skull Rock, is a small, rugged, granite island in the Anser group of islands to the south-west of Wilsons Promontory,\n Victoria, Australia. ",
+                "places",
+                "Australia");
+
+        QuestionDAO.addQuestion(
+                "/images/Larnach_Castle.jpg",
+                "Larnach Castle",
+                "Larnach Castle is New Zealand’s only Castle. It was built in 1871 by William Larnach, merchant baron and politician, for his beloved first wife Eliza.",
+                "monuments",
+                "New Zealand");
+
+        QuestionDAO.addQuestion(
+                "/images/Waitangi_Treaty_Grounds.jpg",
+                "Waitangi Treaty Grounds",
+                "Waitangi Treaty Grounds is a place for all New Zealanders and the place where much of New Zealand’s history was shaped through \nthe signing of the Declaration of Independence, He Whakaputanga, in 1835 and the Treaty of Waitangi, Te Tiriti o Waitangi in 1840",
+                "monuments",
+                "New Zealand");
+
+
+
+
     }
 
 }
